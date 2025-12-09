@@ -1,0 +1,3303 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/1/2023 6:09:16 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-LUCA"
+  DTS:CreatorName="DESKTOP-LUCA\User"
+  DTS:DTSID="{0A23B68B-CACD-4ACF-8612-1048A53FDE30}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5314.0"
+  DTS:LocaleID="1040"
+  DTS:ObjectName="assign_1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="88"
+  DTS:VersionGUID="{DB6FC846-2F32-4DE8-B69E-DF588F5230C9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 0]"
+      DTS:CreationName="FLATFILE"
+      DTS:Description="stolen"
+      DTS:DTSID="{66397702-C525-4CDD-BA10-EB3B03863915}"
+      DTS:ObjectName="Flat File Connection Manager 0">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1040"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\ssis_project\project_part2\stolen.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="state"
+              DTS:DTSID="{A1934108-E672-45C7-8C1B-80376127068A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sum_crime_gravity_stolen"
+              DTS:DTSID="{7F47AEAB-0CDE-47DA-B1FA-DCB8D7B135C3}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 2]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{CC1BF5B0-5B82-4CDB-BD7C-5E8EB6E76492}"
+      DTS:ObjectName="Flat File Connection Manager 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1040"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\ssis_project\project_part2\sum_crime_gravity_overall.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="state"
+              DTS:DTSID="{AB1E2E1C-4506-4BF0-B52F-6A8BB18C4582}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sum_crime_gravity_overall"
+              DTS:DTSID="{0D88E95D-3215-47BE-811D-34A706838ACE}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 3]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{AA8B96FC-27C2-4CA3-B440-E1E4664CA31C}"
+      DTS:ObjectName="Flat File Connection Manager 3">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1040"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\ssis_project\project_part2\sum_crime_gravity_overall.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="state"
+              DTS:DTSID="{0740A778-0C23-4D5E-8A39-96679E3F0D5D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sum_crime_gravity_overall"
+              DTS:DTSID="{35BB0D81-E5E4-42D6-999A-548B9B8C3544}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 4]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{038A109E-FCBA-480E-AFED-AD01062C5660}"
+      DTS:ObjectName="Flat File Connection Manager 4">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1040"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\ssis_project\project_part2\sum_crime_gravity_stolen_gun.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="state"
+              DTS:DTSID="{6D0AD381-4DC1-42EF-920A-22D524330474}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sum_crime_gravity_overall"
+              DTS:DTSID="{B517CF3E-0289-4006-9247-06791D480A0F}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager mio zio]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{30CC0C21-A7E0-473E-81E7-F91BFE69E732}"
+      DTS:ObjectName="Flat File Connection Manager mio zio">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1040"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\ssis_project\project_part2\overall.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="state"
+              DTS:DTSID="{E8421B5B-F69C-4A8A-955E-6E4604464C99}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sum_crime_gravity_overall"
+              DTS:DTSID="{707887F3-E91F-4FE1-9049-AD7649CF8438}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{376C8390-D4AA-489E-B3D2-66D776D58905}"
+      DTS:ObjectName="lds.di.unipi.it.Group_ID_10_DB.Group_ID_10">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=lds.di.unipi.it;User ID=Group_ID_10;Initial Catalog=Group_ID_10_DB;Provider=SQLOLEDB.1;Persist Security Info=True;Application Name=SSIS-assign1-{376C8390-D4AA-489E-B3D2-66D776D58905}lds.di.unipi.it.Group_ID_10_DB.Group_ID_10;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2qS8VuDVL0+ODaRBjG4qbAAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAC16ccrhfqBRvIw46H+5b8u8vR0OYJFHGPIwIy7z6NitwAAAAAOgAAAAAIAACAAAADHMdRjSQMzsdw6J3TuibTEt69O3HC8zLBcYqkrOvzt1SAAAADRTUDQhEj/zPLmU/5P4gXwoFdzmbUwP6CzsLB8R9Srv0AAAAANGGM8gNR4w9/Fnte3VeaIDv6rK7ACCi9PzKv3KfS5VgHqhBdLje637kpwER1c4N2x/bsCYhJr43bLgqgtxIsl</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[result]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{F002DF17-DE2B-4A26-8051-687487209871}"
+      DTS:ObjectName="result">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="2057"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\LDS_Part2_group10\project_part2\res_assign_1.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="state"
+              DTS:DTSID="{D8374363-74A1-4254-9D5B-9697F1B09ED0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sum_crime_gravity_stolen"
+              DTS:DTSID="{39B45994-F8EC-421A-8D15-6DBCB025F8D6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sum_crime_gravity_all"
+              DTS:DTSID="{6DD900D8-7D6F-4ECE-82D7-348213C4DB88}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="4"
+              DTS:TextQualified="True"
+              DTS:ObjectName="stolen_gravity_index"
+              DTS:DTSID="{2BF41DC5-C7A2-40D6-A15F-A4840F13466C}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[zio]"
+      DTS:CreationName="FLATFILE"
+      DTS:Description="overall"
+      DTS:DTSID="{80B89362-418F-45D0-960D-6F56F4426449}"
+      DTS:ObjectName="zio">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1040"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\ssis_project\project_part2\overall.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="state"
+              DTS:DTSID="{8C16DBF3-10D4-4795-87EC-7412ED65EEEE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="sum_crime_gravity_all"
+              DTS:DTSID="{5D26C764-D3C2-41CF-8EF9-FCB5851DF98A}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Assignment 1"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Attività Flusso di dati"
+      DTS:DTSID="{FDBF5EB7-703C-42B9-8F26-82F973551E28}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Assignment 1"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Assignment 1\Conditional split on gun_stolen"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Suddivisione condizionale;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;0"
+              description="Indirizza righe di dati a output diversi a seconda del contenuto dei dati. Usare le condizioni (espressioni SSIS) per specificare le righe da indirizzare. Ad esempio, separare i record da eliminare da quelli pronti per essere caricati oppure indirizzare unicamente un subset di record."
+              name="Conditional split on gun_stolen"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Conditional split on gun_stolen.Inputs[Input suddivisione condizionale]"
+                  description="Input della trasformazione Suddivisione condizionale"
+                  name="Input suddivisione condizionale">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Conditional split on gun_stolen.Inputs[Input suddivisione condizionale].Columns[gun_stolen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="gun_stolen"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[gun_stolen]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Conditional split on gun_stolen.Outputs[stolen]"
+                  description="Output 1 della trasformazione Suddivisione condizionale"
+                  errorOrTruncationOperation="Calcolo"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="stolen"
+                  synchronousInputId="Package\Assignment 1\Conditional split on gun_stolen.Inputs[Input suddivisione condizionale]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifica l'espressione. Questa versione dell'espressione utilizza gli identificatori di derivazione anziché i nomi di colonna."
+                      name="Expression">#{Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[gun_stolen]} == "Stolen"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifica la versione descrittiva dell'espressione. Questa versione dell'espressione utilizza i nomi di colonna."
+                      expressionType="Notify"
+                      name="FriendlyExpression">gun_stolen == "Stolen"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifica la posizione della condizione nell'elenco delle condizioni valutate dalla trasformazione. L'ordine di valutazione è crescente, dal valore più basso al più alto."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Assignment 1\Conditional split on gun_stolen.Outputs[Output predefinito suddivisione condizionale]"
+                  description="Output predefinito per la trasformazione Suddivisione condizionale"
+                  exclusionGroup="1"
+                  name="Output predefinito suddivisione condizionale"
+                  synchronousInputId="Package\Assignment 1\Conditional split on gun_stolen.Inputs[Input suddivisione condizionale]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Assignment 1\Conditional split on gun_stolen.Outputs[Output errori suddivisione condizionale]"
+                  description="Output degli errori per la trasformazione Suddivisione condizionale"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori suddivisione condizionale"
+                  synchronousInputId="Package\Assignment 1\Conditional split on gun_stolen.Inputs[Input suddivisione condizionale]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Conditional split on gun_stolen.Outputs[Output errori suddivisione condizionale].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Conditional split on gun_stolen.Outputs[Output errori suddivisione condizionale].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Conditional split on gun_stolen.Outputs[Output errori suddivisione condizionale].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Conditional split on gun_stolen.Outputs[Output errori suddivisione condizionale].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Group by state, sum crime_gravity"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregazione;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;3"
+              description="Aggrega i dati con funzioni quali Media, Somma, Conta numeri, Max e Min. Ad esempio, raggruppare i dati per calcolare la somma delle vendite per prodotto o la media giornaliera delle visite."
+              name="Group by state, sum crime_gravity"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero approssimativo di chiavi Group By generate dall'aggregazione. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica più di 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore KeyScale."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il numero esatto di chiavi Group By generate dall'aggregazione. Se si specifica un valore KeyScale, il valore di Keys ha la precedenza."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero approssimativo di valori Distinct in una colonna a cui viene applicata la funzione di aggregazione Count Distinct. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore CountDistinctScale."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il numero approssimativo di valori Distinct in una colonna a cui viene applicata la funzione di aggregazione Count Distinct. Se si specifica un valore CountDistinctScale, il valore in CountDistinctKeys ha la precedenza."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la percentuale di estensione della memoria consentita durante l'aggregazione. I valori validi sono compresi tra 1 e 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Group by state, sum crime_gravity.Inputs[Input aggregazione 1]"
+                  name="Input aggregazione 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Group by state, sum crime_gravity.Inputs[Input aggregazione 1].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[state]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Group by state, sum crime_gravity.Inputs[Input aggregazione 1].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[crime_gravity]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1]"
+                  name="Output aggregazione 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifica il numero approssimativo di chiavi Group By generate dall'aggregazione. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica più di 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore KeyScale."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifica il numero esatto di chiavi Group By generate dall'aggregazione. Se si specifica un valore KeyScale, il valore di Keys ha la precedenza."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1].Columns[state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1].Columns[state]"
+                      name="state">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'ID della colonna di input utilizzata nell'aggregazione."
+                          name="AggregationColumnId">#{Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[state]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di aggregazione."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indica se la colonna richieste interventi di gestione speciali perché contiene dati di dimensioni eccessive o richiede una precisione maggiore rispetto al tipo di dati float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni per il confronto di stringhe."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1].Columns[sum_crime_gravity_stolen]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1].Columns[sum_crime_gravity_stolen]"
+                      name="sum_crime_gravity_stolen">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'ID della colonna di input utilizzata nell'aggregazione."
+                          name="AggregationColumnId">#{Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[crime_gravity]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di aggregazione."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indica se la colonna richieste interventi di gestione speciali perché contiene dati di dimensioni eccessive o richiede una precisione maggiore rispetto al tipo di dati float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni per il confronto di stringhe."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Group by state, sum crime_gravity 1"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregazione;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;3"
+              description="Aggrega i dati con funzioni quali Media, Somma, Conta numeri, Max e Min. Ad esempio, raggruppare i dati per calcolare la somma delle vendite per prodotto o la media giornaliera delle visite."
+              name="Group by state, sum crime_gravity 1"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero approssimativo di chiavi Group By generate dall'aggregazione. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica più di 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore KeyScale."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il numero esatto di chiavi Group By generate dall'aggregazione. Se si specifica un valore KeyScale, il valore di Keys ha la precedenza."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero approssimativo di valori Distinct in una colonna a cui viene applicata la funzione di aggregazione Count Distinct. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore CountDistinctScale."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il numero approssimativo di valori Distinct in una colonna a cui viene applicata la funzione di aggregazione Count Distinct. Se si specifica un valore CountDistinctScale, il valore in CountDistinctKeys ha la precedenza."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la percentuale di estensione della memoria consentita durante l'aggregazione. I valori validi sono compresi tra 1 e 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Group by state, sum crime_gravity 1.Inputs[Input aggregazione 1]"
+                  name="Input aggregazione 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Group by state, sum crime_gravity 1.Inputs[Input aggregazione 1].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[state]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Group by state, sum crime_gravity 1.Inputs[Input aggregazione 1].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[crime_gravity]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1]"
+                  name="Output aggregazione 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifica il numero approssimativo di chiavi Group By generate dall'aggregazione. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica più di 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore KeyScale."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifica il numero esatto di chiavi Group By generate dall'aggregazione. Se si specifica un valore KeyScale, il valore di Keys ha la precedenza."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1].Columns[state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1].Columns[state]"
+                      name="state">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'ID della colonna di input utilizzata nell'aggregazione."
+                          name="AggregationColumnId">#{Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[state]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di aggregazione."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indica se la colonna richieste interventi di gestione speciali perché contiene dati di dimensioni eccessive o richiede una precisione maggiore rispetto al tipo di dati float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni per il confronto di stringhe."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1].Columns[sum_crime_gravity_all]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1].Columns[sum_crime_gravity_all]"
+                      name="sum_crime_gravity_all">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'ID della colonna di input utilizzata nell'aggregazione."
+                          name="AggregationColumnId">#{Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[crime_gravity]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di aggregazione."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indica se la colonna richieste interventi di gestione speciali perché contiene dati di dimensioni eccessive o richiede una precisione maggiore rispetto al tipo di dati float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni per il confronto di stringhe."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Merge join Custody and Gun"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Combina due flussi di dati ordinati in uno solo tramite join di tipo FULL, LEFT o INNER. Questa trasformazione è consigliata quando i flussi di dati possono essere ordinati alle relative origini."
+              name="Merge join Custody and Gun"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di join da eseguire."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero di colonne nella chiave di ordinamento."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori Null vengono considerati come valori uguali."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indica il numero massimo di buffer richiesti per input prima dell'attivazione del blocco."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro]"
+                  hasSideEffects="true"
+                  name="Input merge join sinistro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro].Columns[gun_id]"
+                      cachedDataType="i4"
+                      cachedName="gun_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[gun_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[custody_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro].Columns[geo_id]"
+                      cachedDataType="i4"
+                      cachedName="geo_id"
+                      lineageId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[geo_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[crime_gravity]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join destro]"
+                  hasSideEffects="true"
+                  name="Input merge join destro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join destro].Columns[gun_id]"
+                      cachedDataType="i4"
+                      cachedName="gun_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 1\Sort Gun on gun_id.Outputs[Output ordinamento].Columns[gun_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join destro].Columns[gun_stolen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="gun_stolen"
+                      lineageId="Package\Assignment 1\Sort Gun on gun_id.Outputs[Output ordinamento].Columns[gun_stolen]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join]"
+                  isSorted="true"
+                  name="Output merge join">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[geo_id]"
+                      name="geo_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro].Columns[geo_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[crime_gravity]"
+                      name="crime_gravity">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro].Columns[crime_gravity]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[gun_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[gun_stolen]"
+                      name="gun_stolen">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join destro].Columns[gun_stolen]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[gun_id]"
+                      name="gun_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro].Columns[gun_id]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Merge join on state"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Combina due flussi di dati ordinati in uno solo tramite join di tipo FULL, LEFT o INNER. Questa trasformazione è consigliata quando i flussi di dati possono essere ordinati alle relative origini."
+              name="Merge join on state"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di join da eseguire."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero di colonne nella chiave di ordinamento."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori Null vengono considerati come valori uguali."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indica il numero massimo di buffer richiesti per input prima dell'attivazione del blocco."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Merge join on state.Inputs[Input merge join sinistro]"
+                  hasSideEffects="true"
+                  name="Input merge join sinistro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join on state.Inputs[Input merge join sinistro].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 1\Sort on state.Outputs[Output ordinamento].Columns[state]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join on state.Inputs[Input merge join sinistro].Columns[sum_crime_gravity_stolen]"
+                      cachedDataType="i8"
+                      cachedName="sum_crime_gravity_stolen"
+                      lineageId="Package\Assignment 1\Sort on state.Outputs[Output ordinamento].Columns[sum_crime_gravity_stolen]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Assignment 1\Merge join on state.Inputs[Input merge join destro]"
+                  hasSideEffects="true"
+                  name="Input merge join destro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join on state.Inputs[Input merge join destro].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 1\Sort on state 1.Outputs[Output ordinamento].Columns[state]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join on state.Inputs[Input merge join destro].Columns[sum_crime_gravity_all]"
+                      cachedDataType="i8"
+                      cachedName="sum_crime_gravity_all"
+                      lineageId="Package\Assignment 1\Sort on state 1.Outputs[Output ordinamento].Columns[sum_crime_gravity_all]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Merge join on state.Outputs[Output merge join]"
+                  isSorted="true"
+                  name="Output merge join">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[state]"
+                      name="state"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join on state.Inputs[Input merge join sinistro].Columns[state]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_stolen]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_stolen]"
+                      name="sum_crime_gravity_stolen">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join on state.Inputs[Input merge join sinistro].Columns[sum_crime_gravity_stolen]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_all]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_all]"
+                      name="sum_crime_gravity_all">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join on state.Inputs[Input merge join destro].Columns[sum_crime_gravity_all]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Merge join result"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Combina due flussi di dati ordinati in uno solo tramite join di tipo FULL, LEFT o INNER. Questa trasformazione è consigliata quando i flussi di dati possono essere ordinati alle relative origini."
+              name="Merge join result"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di join da eseguire."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero di colonne nella chiave di ordinamento."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori Null vengono considerati come valori uguali."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indica il numero massimo di buffer richiesti per input prima dell'attivazione del blocco."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro]"
+                  hasSideEffects="true"
+                  name="Input merge join sinistro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[geo_id]"
+                      cachedDataType="i4"
+                      cachedName="geo_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[geo_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[custody_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[crime_gravity]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[gun_stolen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="gun_stolen"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[gun_stolen]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[gun_id]"
+                      cachedDataType="i4"
+                      cachedName="gun_id"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[gun_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Assignment 1\Merge join result.Inputs[Input merge join destro]"
+                  hasSideEffects="true"
+                  name="Input merge join destro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join result.Inputs[Input merge join destro].Columns[geo_id]"
+                      cachedDataType="i4"
+                      cachedName="geo_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 1\Sort Geography on geo_id.Outputs[Output ordinamento].Columns[geo_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Merge join result.Inputs[Input merge join destro].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      lineageId="Package\Assignment 1\Sort Geography on geo_id.Outputs[Output ordinamento].Columns[state]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Merge join result.Outputs[Output merge join]"
+                  isSorted="true"
+                  name="Output merge join">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[geo_id]"
+                      name="geo_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[geo_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[crime_gravity]"
+                      name="crime_gravity">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[crime_gravity]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[gun_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[gun_stolen]"
+                      name="gun_stolen">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[gun_stolen]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[gun_id]"
+                      name="gun_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro].Columns[gun_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Assignment 1\Merge join result.Outputs[Output merge join].Columns[state]"
+                      name="state">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 1\Merge join result.Inputs[Input merge join destro].Columns[state]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Multicast"
+              componentClassID="Microsoft.Multicast"
+              contactInfo="Multicast;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;0"
+              description="Distribuisce ogni riga di input a ogni riga di uno o più output. Ad esempio, creare un nuovo ramo del flusso di dati per creare una copia dei dati in modo che sia possibile mascherare alcuni valori prima di condividerli con partner esterni."
+              name="Multicast">
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Multicast.Inputs[Multicast Input 1]"
+                  name="Multicast Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Multicast.Outputs[for stolen]"
+                  deleteOutputOnPathDetached="true"
+                  name="for stolen"
+                  synchronousInputId="Package\Assignment 1\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Assignment 1\Multicast.Outputs[for all]"
+                  deleteOutputOnPathDetached="true"
+                  name="for all"
+                  synchronousInputId="Package\Assignment 1\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Assignment 1\Multicast.Outputs[Output multicast 2]"
+                  dangling="true"
+                  deleteOutputOnPathDetached="true"
+                  name="Output multicast 2"
+                  synchronousInputId="Package\Assignment 1\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Read Custody"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origine OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;7"
+              description="Origine OLE DB"
+              name="Read Custody"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[Group_ID_10].[Custody]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variabile che contiene il comando SQL da eseguire."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mapping tra i parametri nel comando SQL e le variabili."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 1\Read Custody.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  connectionManagerRefId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB]"
+                  name="Output origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[custody_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[custody_id]"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[custody_id]"
+                      name="custody_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[geo_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[geo_id]"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[geo_id]"
+                      name="geo_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[gun_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[gun_id]"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[gun_id]"
+                      name="gun_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[crime_gravity]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[crime_gravity]"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[crime_gravity]"
+                      name="crime_gravity"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[custody_id]"
+                      dataType="i4"
+                      name="custody_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[incident_id]"
+                      dataType="i4"
+                      name="incident_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[date_id]"
+                      dataType="i4"
+                      name="date_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[geo_id]"
+                      dataType="i4"
+                      name="geo_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[gun_id]"
+                      dataType="i4"
+                      name="gun_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[participant_id]"
+                      dataType="i4"
+                      name="participant_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[crime_gravity]"
+                      dataType="i4"
+                      name="crime_gravity" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB]"
+                  isErrorOut="true"
+                  name="Output errori origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[custody_id]"
+                      name="custody_id" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[geo_id]"
+                      name="geo_id" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[gun_id]"
+                      name="gun_id" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[crime_gravity]"
+                      name="crime_gravity" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Read Geography"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origine OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;7"
+              description="Origine OLE DB"
+              name="Read Geography"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[Group_ID_10].[Geography]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variabile che contiene il comando SQL da eseguire."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mapping tra i parametri nel comando SQL e le variabili."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 1\Read Geography.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  connectionManagerRefId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB]"
+                  name="Output origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].Columns[geo_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[geo_id]"
+                      lineageId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].Columns[geo_id]"
+                      name="geo_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].Columns[state]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[state]"
+                      length="50"
+                      lineageId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].Columns[state]"
+                      name="state"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[geo_id]"
+                      dataType="i4"
+                      name="geo_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[latitude]"
+                      dataType="r8"
+                      name="latitude" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[longitude]"
+                      dataType="r8"
+                      name="longitude" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="50"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[state]"
+                      dataType="wstr"
+                      length="50"
+                      name="state" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="50"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[city_lat]"
+                      dataType="r8"
+                      name="city_lat" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].ExternalColumns[city_lng]"
+                      dataType="r8"
+                      name="city_lng" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB]"
+                  isErrorOut="true"
+                  name="Output errori origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB].Columns[geo_id]"
+                      name="geo_id" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB].Columns[state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB].Columns[state]"
+                      name="state" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Geography.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Read Gun"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origine OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;7"
+              description="Origine OLE DB"
+              name="Read Gun"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[Group_ID_10].[Gun]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variabile che contiene il comando SQL da eseguire."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mapping tra i parametri nel comando SQL e le variabili."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 1\Read Gun.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  connectionManagerRefId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB]"
+                  name="Output origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].Columns[gun_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].ExternalColumns[gun_id]"
+                      lineageId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].Columns[gun_id]"
+                      name="gun_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].Columns[gun_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].ExternalColumns[gun_stolen]"
+                      length="50"
+                      lineageId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].Columns[gun_stolen]"
+                      name="gun_stolen"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].ExternalColumns[gun_id]"
+                      dataType="i4"
+                      name="gun_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].ExternalColumns[gun_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="gun_stolen" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].ExternalColumns[gun_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="gun_type" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB]"
+                  isErrorOut="true"
+                  name="Output errori origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB].Columns[gun_id]"
+                      name="gun_id" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB].Columns[gun_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 1\Read Gun.Outputs[Output errori origine OLE DB].Columns[gun_stolen]"
+                      name="gun_stolen" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Result assignment 1"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Destinazione file flat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Destinazione file flat"
+              localeId="2057"
+              name="Result assignment 1"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifica se i dati verranno sovrascritti o accodati nel file di destinazione."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il testo da scrivere nel file di destinazione prima della scrittura dei dati."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="Quando il qualificatore di testo è abilitato, specifica se il qualificatore di testo nei dati scritti nel file di destinazione verrà o meno preceduto da un carattere di escape."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 1\Result assignment 1.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[result]"
+                  connectionManagerRefId="Package.ConnectionManagers[result]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat]"
+                  hasSideEffects="true"
+                  name="Input destinazione file flat">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].ExternalColumns[state]"
+                      lineageId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[state]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].Columns[sum_crime_gravity_stolen]"
+                      cachedDataType="i8"
+                      cachedName="sum_crime_gravity_stolen"
+                      externalMetadataColumnId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].ExternalColumns[sum_crime_gravity_stolen]"
+                      lineageId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_stolen]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].Columns[sum_crime_gravity_all]"
+                      cachedDataType="i8"
+                      cachedName="sum_crime_gravity_all"
+                      externalMetadataColumnId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].ExternalColumns[sum_crime_gravity_all]"
+                      lineageId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_all]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].Columns[stolen_gravity_index]"
+                      cachedDataType="r4"
+                      cachedName="stolen_gravity_index"
+                      externalMetadataColumnId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].ExternalColumns[stolen_gravity_index]"
+                      lineageId="Package\Assignment 1\stolen_gravity_index.Outputs[Output colonna derivata].Columns[stolen_gravity_index]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].ExternalColumns[state]"
+                      dataType="wstr"
+                      length="50"
+                      name="state" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].ExternalColumns[sum_crime_gravity_stolen]"
+                      dataType="i8"
+                      name="sum_crime_gravity_stolen" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].ExternalColumns[sum_crime_gravity_all]"
+                      dataType="i8"
+                      name="sum_crime_gravity_all" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat].ExternalColumns[stolen_gravity_index]"
+                      dataType="r4"
+                      name="stolen_gravity_index" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Sort Custody on gun_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort Custody on gun_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Sort Custody on gun_id.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort Custody on gun_id.Inputs[Input ordinamento].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[custody_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort Custody on gun_id.Inputs[Input ordinamento].Columns[geo_id]"
+                      cachedDataType="i4"
+                      cachedName="geo_id"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[geo_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort Custody on gun_id.Inputs[Input ordinamento].Columns[gun_id]"
+                      cachedDataType="i4"
+                      cachedName="gun_id"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[gun_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort Custody on gun_id.Inputs[Input ordinamento].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[crime_gravity]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[geo_id]"
+                      name="geo_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[geo_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[gun_id]"
+                      name="gun_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[gun_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento].Columns[crime_gravity]"
+                      name="crime_gravity">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB].Columns[crime_gravity]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Sort Geography on geo_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort Geography on geo_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Sort Geography on geo_id.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort Geography on geo_id.Inputs[Input ordinamento].Columns[geo_id]"
+                      cachedDataType="i4"
+                      cachedName="geo_id"
+                      lineageId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].Columns[geo_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort Geography on geo_id.Inputs[Input ordinamento].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      lineageId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].Columns[state]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Sort Geography on geo_id.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort Geography on geo_id.Outputs[Output ordinamento].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort Geography on geo_id.Outputs[Output ordinamento].Columns[geo_id]"
+                      name="geo_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].Columns[geo_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort Geography on geo_id.Outputs[Output ordinamento].Columns[state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Assignment 1\Sort Geography on geo_id.Outputs[Output ordinamento].Columns[state]"
+                      name="state">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB].Columns[state]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Sort Gun on gun_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort Gun on gun_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Sort Gun on gun_id.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort Gun on gun_id.Inputs[Input ordinamento].Columns[gun_id]"
+                      cachedDataType="i4"
+                      cachedName="gun_id"
+                      lineageId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].Columns[gun_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort Gun on gun_id.Inputs[Input ordinamento].Columns[gun_stolen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="gun_stolen"
+                      lineageId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].Columns[gun_stolen]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Sort Gun on gun_id.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort Gun on gun_id.Outputs[Output ordinamento].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort Gun on gun_id.Outputs[Output ordinamento].Columns[gun_id]"
+                      name="gun_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].Columns[gun_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort Gun on gun_id.Outputs[Output ordinamento].Columns[gun_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 1\Sort Gun on gun_id.Outputs[Output ordinamento].Columns[gun_stolen]"
+                      name="gun_stolen">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB].Columns[gun_stolen]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Sort on state"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort on state"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Sort on state.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort on state.Inputs[Input ordinamento].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      lineageId="Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1].Columns[state]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort on state.Inputs[Input ordinamento].Columns[sum_crime_gravity_stolen]"
+                      cachedDataType="i8"
+                      cachedName="sum_crime_gravity_stolen"
+                      lineageId="Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1].Columns[sum_crime_gravity_stolen]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Sort on state.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort on state.Outputs[Output ordinamento].Columns[state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Assignment 1\Sort on state.Outputs[Output ordinamento].Columns[state]"
+                      name="state"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1].Columns[state]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort on state.Outputs[Output ordinamento].Columns[sum_crime_gravity_stolen]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 1\Sort on state.Outputs[Output ordinamento].Columns[sum_crime_gravity_stolen]"
+                      name="sum_crime_gravity_stolen">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1].Columns[sum_crime_gravity_stolen]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Sort on state 1"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort on state 1"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Sort on state 1.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort on state 1.Inputs[Input ordinamento].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      lineageId="Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1].Columns[state]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort on state 1.Inputs[Input ordinamento].Columns[sum_crime_gravity_all]"
+                      cachedDataType="i8"
+                      cachedName="sum_crime_gravity_all"
+                      lineageId="Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1].Columns[sum_crime_gravity_all]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Sort on state 1.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort on state 1.Outputs[Output ordinamento].Columns[state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Assignment 1\Sort on state 1.Outputs[Output ordinamento].Columns[state]"
+                      name="state"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1].Columns[state]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort on state 1.Outputs[Output ordinamento].Columns[sum_crime_gravity_all]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 1\Sort on state 1.Outputs[Output ordinamento].Columns[sum_crime_gravity_all]"
+                      name="sum_crime_gravity_all">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1].Columns[sum_crime_gravity_all]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\Sort result on geo_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort result on geo_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\Sort result on geo_id.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Inputs[Input ordinamento].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[custody_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Inputs[Input ordinamento].Columns[geo_id]"
+                      cachedDataType="i4"
+                      cachedName="geo_id"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[geo_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Inputs[Input ordinamento].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[crime_gravity]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Inputs[Input ordinamento].Columns[gun_stolen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="gun_stolen"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[gun_stolen]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Inputs[Input ordinamento].Columns[gun_id]"
+                      cachedDataType="i4"
+                      cachedName="gun_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[gun_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[geo_id]"
+                      name="geo_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[geo_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[crime_gravity]"
+                      name="crime_gravity">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[crime_gravity]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[gun_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[gun_stolen]"
+                      name="gun_stolen">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[gun_stolen]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento].Columns[gun_id]"
+                      name="gun_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join].Columns[gun_id]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 1\stolen_gravity_index"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonna derivata;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;0"
+              description="Crea nuovi valori di colonna applicando espressioni alle colonne di input della trasformazione. Creare nuove colonne oppure sovrascrivere quelle esistenti. Ad esempio, concatenare i valori delle colonne 'first name' e 'last name' per creare una colonna 'full name'."
+              name="stolen_gravity_index"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Assignment 1\stolen_gravity_index.Inputs[Input colonna derivata]"
+                  description="Input della trasformazione Colonna derivata"
+                  name="Input colonna derivata">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 1\stolen_gravity_index.Inputs[Input colonna derivata].Columns[sum_crime_gravity_stolen]"
+                      cachedDataType="i8"
+                      cachedName="sum_crime_gravity_stolen"
+                      lineageId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_stolen]" />
+                    <inputColumn
+                      refId="Package\Assignment 1\stolen_gravity_index.Inputs[Input colonna derivata].Columns[sum_crime_gravity_all]"
+                      cachedDataType="i8"
+                      cachedName="sum_crime_gravity_all"
+                      lineageId="Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_all]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 1\stolen_gravity_index.Outputs[Output colonna derivata]"
+                  description="Output predefinito della trasformazione Colonna derivata"
+                  exclusionGroup="1"
+                  name="Output colonna derivata"
+                  synchronousInputId="Package\Assignment 1\stolen_gravity_index.Inputs[Input colonna derivata]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\stolen_gravity_index.Outputs[Output colonna derivata].Columns[stolen_gravity_index]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Calcolo"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Assignment 1\stolen_gravity_index.Outputs[Output colonna derivata].Columns[stolen_gravity_index]"
+                      name="stolen_gravity_index"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Espressione colonna derivata"
+                          name="Expression">100 * ((DT_R4)#{Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_stolen]} / (DT_R4)#{Package\Assignment 1\Merge join on state.Outputs[Output merge join].Columns[sum_crime_gravity_all]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Espressione descrittiva colonna derivata"
+                          expressionType="Notify"
+                          name="FriendlyExpression">100 * ((DT_R4)sum_crime_gravity_stolen / (DT_R4)sum_crime_gravity_all)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Assignment 1\stolen_gravity_index.Outputs[Output errori colonna derivata]"
+                  description="Output degli errori della trasformazione Colonna derivata"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori colonna derivata"
+                  synchronousInputId="Package\Assignment 1\stolen_gravity_index.Inputs[Input colonna derivata]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 1\stolen_gravity_index.Outputs[Output errori colonna derivata].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\stolen_gravity_index.Outputs[Output errori colonna derivata].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 1\stolen_gravity_index.Outputs[Output errori colonna derivata].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 1\stolen_gravity_index.Outputs[Output errori colonna derivata].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Assignment 1.Paths[for all]"
+              endId="Package\Assignment 1\Group by state, sum crime_gravity 1.Inputs[Input aggregazione 1]"
+              name="for all"
+              startId="Package\Assignment 1\Multicast.Outputs[for all]" />
+            <path
+              refId="Package\Assignment 1.Paths[for stolen]"
+              endId="Package\Assignment 1\Conditional split on gun_stolen.Inputs[Input suddivisione condizionale]"
+              name="for stolen"
+              startId="Package\Assignment 1\Multicast.Outputs[for stolen]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output aggregazione 1]"
+              endId="Package\Assignment 1\Sort on state.Inputs[Input ordinamento]"
+              name="Output aggregazione 1"
+              startId="Package\Assignment 1\Group by state, sum crime_gravity.Outputs[Output aggregazione 1]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output aggregazione 11]"
+              endId="Package\Assignment 1\Sort on state 1.Inputs[Input ordinamento]"
+              name="Output aggregazione 1"
+              startId="Package\Assignment 1\Group by state, sum crime_gravity 1.Outputs[Output aggregazione 1]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output colonna derivata]"
+              endId="Package\Assignment 1\Result assignment 1.Inputs[Input destinazione file flat]"
+              name="Output colonna derivata"
+              startId="Package\Assignment 1\stolen_gravity_index.Outputs[Output colonna derivata]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output merge join]"
+              endId="Package\Assignment 1\Sort result on geo_id.Inputs[Input ordinamento]"
+              name="Output merge join"
+              startId="Package\Assignment 1\Merge join Custody and Gun.Outputs[Output merge join]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output merge join1]"
+              endId="Package\Assignment 1\stolen_gravity_index.Inputs[Input colonna derivata]"
+              name="Output merge join"
+              startId="Package\Assignment 1\Merge join on state.Outputs[Output merge join]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output merge join2]"
+              endId="Package\Assignment 1\Multicast.Inputs[Multicast Input 1]"
+              name="Output merge join"
+              startId="Package\Assignment 1\Merge join result.Outputs[Output merge join]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output ordinamento5]"
+              endId="Package\Assignment 1\Merge join result.Inputs[Input merge join destro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 1\Sort Geography on geo_id.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output ordinamento4]"
+              endId="Package\Assignment 1\Merge join result.Inputs[Input merge join sinistro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 1\Sort result on geo_id.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output ordinamento3]"
+              endId="Package\Assignment 1\Merge join on state.Inputs[Input merge join sinistro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 1\Sort on state.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output ordinamento]"
+              endId="Package\Assignment 1\Merge join on state.Inputs[Input merge join destro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 1\Sort on state 1.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output ordinamento1]"
+              endId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join sinistro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 1\Sort Custody on gun_id.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output ordinamento2]"
+              endId="Package\Assignment 1\Merge join Custody and Gun.Inputs[Input merge join destro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 1\Sort Gun on gun_id.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output origine OLE DB2]"
+              endId="Package\Assignment 1\Sort Gun on gun_id.Inputs[Input ordinamento]"
+              name="Output origine OLE DB"
+              startId="Package\Assignment 1\Read Gun.Outputs[Output origine OLE DB]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output origine OLE DB]"
+              endId="Package\Assignment 1\Sort Geography on geo_id.Inputs[Input ordinamento]"
+              name="Output origine OLE DB"
+              startId="Package\Assignment 1\Read Geography.Outputs[Output origine OLE DB]" />
+            <path
+              refId="Package\Assignment 1.Paths[Output origine OLE DB1]"
+              endId="Package\Assignment 1\Sort Custody on gun_id.Inputs[Input ordinamento]"
+              name="Output origine OLE DB"
+              startId="Package\Assignment 1\Read Custody.Outputs[Output origine OLE DB]" />
+            <path
+              refId="Package\Assignment 1.Paths[stolen]"
+              endId="Package\Assignment 1\Group by state, sum crime_gravity.Inputs[Input aggregazione 1]"
+              name="stolen"
+              startId="Package\Assignment 1\Conditional split on gun_stolen.Outputs[stolen]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Questa sezione CDATA contiene le informazioni sul layout del pacchetto e include informazioni quali coordinate (x,y), larghezza e altezza.-->
+<!--Se si modifica manualmente la sezione e si commette un errore, è possibile eliminarla. -->
+<!--Sarà comunque possibile caricare manualmente il pacchetto, ma le informazioni precedenti sul layout verranno perse e gli elementi verranno nuovamente disposti nell'area di progettazione all'interno dell'apposita finestra.-->
+<Objects
+  Version="8">
+  <!--Ogni nodo seguente conterrà proprietà che non influiscono sul comportamento di runtime.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="142,42"
+          Id="Package\Assignment 1"
+          TopLeft="75,84" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Assignment 1">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="251,42"
+          Id="Package\Assignment 1\Group by state, sum crime_gravity 1"
+          TopLeft="367,689" />
+        <NodeLayout
+          Size="149,42"
+          Id="Package\Assignment 1\Sort on state 1"
+          TopLeft="363,784" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Assignment 1\Merge join result"
+          TopLeft="280,433" />
+        <NodeLayout
+          Size="224,42"
+          Id="Package\Assignment 1\Conditional split on gun_stolen"
+          TopLeft="32,601" />
+        <NodeLayout
+          Size="174,42"
+          Id="Package\Assignment 1\Result assignment 1"
+          TopLeft="240,1015" />
+        <NodeLayout
+          Size="144,42"
+          Id="Package\Assignment 1\Read Custody"
+          TopLeft="61,82" />
+        <NodeLayout
+          Size="140,42"
+          Id="Package\Assignment 1\Sort on state"
+          TopLeft="138,785" />
+        <NodeLayout
+          Size="202,42"
+          Id="Package\Assignment 1\Sort Geography on geo_id"
+          TopLeft="404,329" />
+        <NodeLayout
+          Size="120,42"
+          Id="Package\Assignment 1\Multicast"
+          TopLeft="297,508" />
+        <NodeLayout
+          Size="157,42"
+          Id="Package\Assignment 1\Read Geography"
+          TopLeft="447,257" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Assignment 1\Sort result on geo_id"
+          TopLeft="154,328" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\Assignment 1\Merge join Custody and Gun"
+          TopLeft="140,254" />
+        <NodeLayout
+          Size="242,42"
+          Id="Package\Assignment 1\Group by state, sum crime_gravity"
+          TopLeft="29,689" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Assignment 1\Merge join on state"
+          TopLeft="240,868" />
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Assignment 1\stolen_gravity_index"
+          TopLeft="241,944" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Assignment 1\Sort Gun on gun_id"
+          TopLeft="303,158" />
+        <NodeLayout
+          Size="125,42"
+          Id="Package\Assignment 1\Read Gun"
+          TopLeft="326,82" />
+        <NodeLayout
+          Size="190,42"
+          Id="Package\Assignment 1\Sort Custody on gun_id"
+          TopLeft="36,154" />
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[stolen]"
+          TopLeft="147,643">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46"
+              Start="0,0"
+              End="0,38.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-13.70201171875,14.37548828125,27.4040234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output origine OLE DB2]"
+          TopLeft="388.5,124">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34"
+              Start="0,0"
+              End="0,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output origine OLE DB1]"
+          TopLeft="132,124">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30"
+              Start="0,0"
+              End="0,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output origine OLE DB]"
+          TopLeft="525.5,299">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-20.5,30"
+              Start="0,0"
+              End="-20.5,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11"
+                    Point2="0,15"
+                    Point3="-4,15" />
+                  <mssgle:LineSegment
+                    End="-16.5,15" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-16.5,15"
+                    Point2="-20.5,15"
+                    Point3="-20.5,19" />
+                  <mssgle:LineSegment
+                    End="-20.5,22.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output ordinamento5]"
+          TopLeft="505,371">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-121,62"
+              Start="0,0"
+              End="-121,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.8270676691729" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.8270676691729"
+                    Point2="0,36.8270676691729"
+                    Point3="-4,36.8270676691729" />
+                  <mssgle:LineSegment
+                    End="-117,36.8270676691729" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-117,36.8270676691729"
+                    Point2="-121,36.8270676691729"
+                    Point3="-121,40.8270676691729" />
+                  <mssgle:LineSegment
+                    End="-121,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output ordinamento4]"
+          TopLeft="243,370">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="91,63"
+              Start="0,0"
+              End="91,55.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.4210526315789" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.4210526315789"
+                    Point2="0,37.4210526315789"
+                    Point3="4,37.4210526315789" />
+                  <mssgle:LineSegment
+                    End="87,37.4210526315789" />
+                  <mssgle:CubicBezierSegment
+                    Point1="87,37.4210526315789"
+                    Point2="91,37.4210526315789"
+                    Point3="91,41.4210526315789" />
+                  <mssgle:LineSegment
+                    End="91,55.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output ordinamento3]"
+          TopLeft="208,827">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="90,41"
+              Start="0,0"
+              End="90,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3706293706294" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3706293706294"
+                    Point2="0,24.3706293706294"
+                    Point3="4,24.3706293706294" />
+                  <mssgle:LineSegment
+                    End="86,24.3706293706294" />
+                  <mssgle:CubicBezierSegment
+                    Point1="86,24.3706293706294"
+                    Point2="90,24.3706293706294"
+                    Point3="90,28.3706293706294" />
+                  <mssgle:LineSegment
+                    End="90,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output ordinamento2]"
+          TopLeft="388.5,200">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-107.833333333333,54"
+              Start="0,0"
+              End="-107.833333333333,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.1584342963653" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.1584342963653"
+                    Point2="0,32.1584342963653"
+                    Point3="-4,32.1584342963653" />
+                  <mssgle:LineSegment
+                    End="-103.833333333333,32.1584342963653" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-103.833333333333,32.1584342963653"
+                    Point2="-107.833333333333,32.1584342963653"
+                    Point3="-107.833333333333,36.1584342963653" />
+                  <mssgle:LineSegment
+                    End="-107.833333333333,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output ordinamento1]"
+          TopLeft="131,196">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="81.3333333333333,58"
+              Start="0,0"
+              End="81.3333333333333,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5405405405405" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.5405405405405"
+                    Point2="0,34.5405405405405"
+                    Point3="4,34.5405405405405" />
+                  <mssgle:LineSegment
+                    End="77.3333333333333,34.5405405405405" />
+                  <mssgle:CubicBezierSegment
+                    Point1="77.3333333333333,34.5405405405405"
+                    Point2="81.3333333333333,34.5405405405405"
+                    Point3="81.3333333333333,38.5405405405405" />
+                  <mssgle:LineSegment
+                    End="81.3333333333333,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output ordinamento]"
+          TopLeft="437.5,826">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-85.5,42"
+              Start="0,0"
+              End="-85.5,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.965034965035" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.965034965035"
+                    Point2="0,24.965034965035"
+                    Point3="-4,24.965034965035" />
+                  <mssgle:LineSegment
+                    End="-81.5,24.965034965035" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-81.5,24.965034965035"
+                    Point2="-85.5,24.965034965035"
+                    Point3="-85.5,28.965034965035" />
+                  <mssgle:LineSegment
+                    End="-85.5,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output merge join2]"
+          TopLeft="358,475">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33"
+              Start="0,0"
+              End="0,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output merge join1]"
+          TopLeft="327,910">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34"
+              Start="0,0"
+              End="0,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output merge join]"
+          TopLeft="244.75,296">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32"
+              Start="0,0"
+              End="0,24.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output colonna derivata]"
+          TopLeft="328,986">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29"
+              Start="0,0"
+              End="0,21.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output aggregazione 11]"
+          TopLeft="492.5,731">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-55,53"
+              Start="0,0"
+              End="-55,45.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.5"
+                    Point2="0,26.5"
+                    Point3="-4,26.5" />
+                  <mssgle:LineSegment
+                    End="-51,26.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-51,26.5"
+                    Point2="-55,26.5"
+                    Point3="-55,30.5" />
+                  <mssgle:LineSegment
+                    End="-55,45.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[Output aggregazione 1]"
+          TopLeft="150,731">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="58,54"
+              Start="0,0"
+              End="58,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23"
+                    Point2="0,27"
+                    Point3="4,27" />
+                  <mssgle:LineSegment
+                    End="54,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="54,27"
+                    Point2="58,27"
+                    Point3="58,31" />
+                  <mssgle:LineSegment
+                    End="58,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[for stolen]"
+          TopLeft="338.333333333333,550">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-194.333333333333,51"
+              Start="0,0"
+              End="-194.333333333333,43.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.8026315789474" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.8026315789474"
+                    Point2="0,20.8026315789474"
+                    Point3="-4,20.8026315789474" />
+                  <mssgle:LineSegment
+                    End="-190.333333333333,20.8026315789474" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-190.333333333333,20.8026315789474"
+                    Point2="-194.333333333333,20.8026315789474"
+                    Point3="-194.333333333333,24.8026315789474" />
+                  <mssgle:LineSegment
+                    End="-194.333333333333,43.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 1.Paths[for all]"
+          TopLeft="375.666666666667,550">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="116.833333333333,139"
+              Start="0,0"
+              End="116.833333333333,131.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.6973684210527" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,52.6973684210527"
+                    Point2="0,56.6973684210527"
+                    Point3="4,56.6973684210527" />
+                  <mssgle:LineSegment
+                    End="112.833333333333,56.6973684210527" />
+                  <mssgle:CubicBezierSegment
+                    Point1="112.833333333333,56.6973684210527"
+                    Point2="116.833333333333,56.6973684210527"
+                    Point3="116.833333333333,60.6973684210527" />
+                  <mssgle:LineSegment
+                    End="116.833333333333,131.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Assignment 1\Read Custody">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Assignment 1\Read Geography">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Assignment 1\Read Gun">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

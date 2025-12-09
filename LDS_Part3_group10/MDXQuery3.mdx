@@ -1,0 +1,16 @@
+-- Show the ratio between the total crime gravity of each year w.r.t the previous year.
+
+
+-- Define new measure as ration beteen current and previouse year the ration 
+WITH 
+MEMBER [Measures].[Ratio With Previouse Year] AS 
+	(
+		([Date].[DayMonthQuarterYear].currentmember , [Measures].[Crime Gravity]) /
+		([Date].[DayMonthQuarterYear].currentmember.prevmember, [Measures].[Crime Gravity])
+	)
+-- Select the newly created memeber for the columns and the range from 2018 to 2014 on the rows 
+-- as 2013 is the last year
+SELECT 
+	[Measures].[Ratio With Previouse Year] ON COLUMNS, 
+	[Date].[DayMonthQuarterYear].[Year].&[2014]:[Date].[DayMonthQuarterYear].[Year].&[2018] ON ROWS
+FROM [Group_ID_10_DB Datacube]

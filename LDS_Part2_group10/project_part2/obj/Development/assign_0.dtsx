@@ -1,0 +1,2639 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/20/2023 4:33:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-LUCA"
+  DTS:CreatorName="DESKTOP-LUCA\User"
+  DTS:DTSID="{20105A33-46A5-44C8-92A6-D83E43722C17}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5314.0"
+  DTS:LocaleID="1040"
+  DTS:ObjectName="assign_0"
+  DTS:PackageType="5"
+  DTS:VersionBuild="33"
+  DTS:VersionGUID="{A27506FE-86F4-469B-8722-231A3CE39079}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:Description="Result in csv file"
+      DTS:DTSID="{EE37BB0A-DFCC-4E27-AFA9-28A52F81C748}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1040"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\LDS_Part2_group10\project_part2\res_assign_0.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="year"
+              DTS:DTSID="{9CD1DD83-B1C0-4D2E-953B-05FCD453E5B3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="participant_id"
+              DTS:DTSID="{31922D6E-D4E5-4BAA-9C56-7E6A7BE2877A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="19"
+              DTS:TextQualified="True"
+              DTS:ObjectName="nCustodies"
+              DTS:DTSID="{E2109677-9CE6-4C20-A170-B6B1187B7811}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7F5B1470-09DD-4629-8A18-7661F8588E26}"
+      DTS:ObjectName="lds.di.unipi.it.Group_ID_10_DB.Group_ID_10">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=lds.di.unipi.it;User ID=Group_ID_10;Initial Catalog=Group_ID_10_DB;Provider=SQLOLEDB.1;Persist Security Info=True;Application Name=SSIS-assign_0-{7F5B1470-09DD-4629-8A18-7661F8588E26}lds.di.unipi.it.Group_ID_10_DB.Group_ID_10;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2qS8VuDVL0+ODaRBjG4qbAAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAABObWhhJTT0DgTotV82/nGwsMFU0Q8V5ug6RAdWhBcknAAAAAAOgAAAAAIAACAAAAAtawtSARZb2MBfVUiWQQ17EVXoq/v+Gc60h8EdD7/+KyAAAADMdo4q7VQ5g8FRoZRDPB4UKwC6IhG+zF9KZvaOSVX25kAAAAAL436zn2GWlFYbAXP2BZT0IbRbSeLRgBniOcXzI9wakYrz768hOU/P6s2wJ7OT9P3zRzDRjQybPc6LwL5TyPfS</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Assignment 0"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Attività Flusso di dati"
+      DTS:DTSID="{F149365B-03FF-44BA-A1AB-94ED64CDCB03}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Assignment 0"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregazione;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;3"
+              description="Aggrega i dati con funzioni quali Media, Somma, Conta numeri, Max e Min. Ad esempio, raggruppare i dati per calcolare la somma delle vendite per prodotto o la media giornaliera delle visite."
+              name="Group by year and participant_id, Count Distinct custodies_id"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero approssimativo di chiavi Group By generate dall'aggregazione. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica più di 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore KeyScale."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il numero esatto di chiavi Group By generate dall'aggregazione. Se si specifica un valore KeyScale, il valore di Keys ha la precedenza."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero approssimativo di valori Distinct in una colonna a cui viene applicata la funzione di aggregazione Count Distinct. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore CountDistinctScale."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il numero approssimativo di valori Distinct in una colonna a cui viene applicata la funzione di aggregazione Count Distinct. Se si specifica un valore CountDistinctScale, il valore in CountDistinctKeys ha la precedenza."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la percentuale di estensione della memoria consentita durante l'aggregazione. I valori validi sono compresi tra 1 e 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Inputs[Input aggregazione 1]"
+                  name="Input aggregazione 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Inputs[Input aggregazione 1].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[year]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Inputs[Input aggregazione 1].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Inputs[Input aggregazione 1].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[custody_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1]"
+                  name="Output aggregazione 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifica il numero approssimativo di chiavi Group By generate dall'aggregazione. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica più di 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore KeyScale."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifica il numero esatto di chiavi Group By generate dall'aggregazione. Se si specifica un valore KeyScale, il valore di Keys ha la precedenza."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[year]"
+                      name="year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'ID della colonna di input utilizzata nell'aggregazione."
+                          name="AggregationColumnId">#{Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[year]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di aggregazione."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indica se la colonna richieste interventi di gestione speciali perché contiene dati di dimensioni eccessive o richiede una precisione maggiore rispetto al tipo di dati float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni per il confronto di stringhe."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[participant_id]"
+                      name="participant_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'ID della colonna di input utilizzata nell'aggregazione."
+                          name="AggregationColumnId">#{Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_id]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di aggregazione."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indica se la colonna richieste interventi di gestione speciali perché contiene dati di dimensioni eccessive o richiede una precisione maggiore rispetto al tipo di dati float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni per il confronto di stringhe."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[nCustodies]"
+                      dataType="ui4"
+                      lineageId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[nCustodies]"
+                      name="nCustodies">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'ID della colonna di input utilizzata nell'aggregazione."
+                          name="AggregationColumnId">#{Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[custody_id]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di aggregazione."
+                          name="AggregationType"
+                          typeConverter="AggregationType">3</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indica se la colonna richieste interventi di gestione speciali perché contiene dati di dimensioni eccessive o richiede una precisione maggiore rispetto al tipo di dati float."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni per il confronto di stringhe."
+                          name="AggregationComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il numero approssimativo di valori Distinct in una colonna a cui viene applicata la funzione di aggregazione Count Distinct. Basso indica 500.000 valori di chiave, Medio indica 5 milioni di valori di chiave e Alto indica 25 milioni di valori di chiave. Non specificato indica che non viene utilizzato alcun valore CountDistinctScale."
+                          name="CountDistinctScale">0</property>
+                        <property
+                          dataType="System.UInt32"
+                          description="Specifica il numero approssimativo di valori Distinct in una colonna a cui viene applicata la funzione di aggregazione Count Distinct. Se si specifica un valore CountDistinctScale, il valore in CountDistinctKeys ha la precedenza."
+                          name="CountDistinctKeys">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Merge Join Custody and Participant"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Combina due flussi di dati ordinati in uno solo tramite join di tipo FULL, LEFT o INNER. Questa trasformazione è consigliata quando i flussi di dati possono essere ordinati alle relative origini."
+              name="Merge Join Custody and Participant"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di join da eseguire."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero di colonne nella chiave di ordinamento."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori Null vengono considerati come valori uguali."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indica il numero massimo di buffer richiesti per input prima dell'attivazione del blocco."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join sinistro]"
+                  hasSideEffects="true"
+                  name="Input merge join sinistro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join sinistro].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[participant_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join sinistro].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[custody_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join sinistro].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      lineageId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[date_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro]"
+                  hasSideEffects="true"
+                  name="Input merge join destro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_age_group]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_age_group"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_age_group]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_gender]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_gender"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_gender]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_status"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_status]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_type"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_type]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join]"
+                  isSorted="true"
+                  name="Output merge join">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_id]"
+                      name="participant_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join sinistro].Columns[participant_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_age_group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_age_group]"
+                      name="participant_age_group">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_age_group]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_gender]"
+                      name="participant_gender">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_gender]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_status]"
+                      name="participant_status">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_status]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_type]"
+                      name="participant_type">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro].Columns[participant_type]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join sinistro].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[date_id]"
+                      name="date_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join sinistro].Columns[date_id]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Merge join result and Date"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Combina due flussi di dati ordinati in uno solo tramite join di tipo FULL, LEFT o INNER. Questa trasformazione è consigliata quando i flussi di dati possono essere ordinati alle relative origini."
+              name="Merge join result and Date"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il tipo di join da eseguire."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero di colonne nella chiave di ordinamento."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori Null vengono considerati come valori uguali."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indica il numero massimo di buffer richiesti per input prima dell'attivazione del blocco."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro]"
+                  hasSideEffects="true"
+                  name="Input merge join sinistro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[date_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_age_group]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_age_group"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_age_group]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_gender]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_gender"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_gender]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_status"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_status]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_type"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_type]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[custody_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join destro]"
+                  hasSideEffects="true"
+                  name="Input merge join destro">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join destro].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[date_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join destro].Columns[date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="date"
+                      lineageId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[date]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join destro].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[year]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join]"
+                  isSorted="true"
+                  name="Output merge join">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_id]"
+                      name="participant_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_age_group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_age_group]"
+                      name="participant_age_group">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_age_group]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_gender]"
+                      name="participant_gender">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_gender]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_status]"
+                      name="participant_status">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_status]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[participant_type]"
+                      name="participant_type">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[participant_type]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[date_id]"
+                      name="date_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro].Columns[date_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[date]"
+                      name="date">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join destro].Columns[date]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join].Columns[year]"
+                      name="year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Colonna di input associata a questa colonna di output"
+                          name="InputColumnID">#{Package\Assignment 0\Merge join result and Date.Inputs[Input merge join destro].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Read Custody"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origine OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;7"
+              description="Origine OLE DB"
+              name="Read Custody"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[Group_ID_10].[Custody]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variabile che contiene il comando SQL da eseguire."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mapping tra i parametri nel comando SQL e le variabili."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 0\Read Custody.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  connectionManagerRefId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB]"
+                  name="Output origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[participant_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[participant_id]"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[participant_id]"
+                      name="participant_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[custody_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[custody_id]"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[custody_id]"
+                      name="custody_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[date_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[date_id]"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[date_id]"
+                      name="date_id"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[custody_id]"
+                      dataType="i4"
+                      name="custody_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[incident_id]"
+                      dataType="i4"
+                      name="incident_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[date_id]"
+                      dataType="i4"
+                      name="date_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[geo_id]"
+                      dataType="i4"
+                      name="geo_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[gun_id]"
+                      dataType="i4"
+                      name="gun_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[participant_id]"
+                      dataType="i4"
+                      name="participant_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].ExternalColumns[crime_gravity]"
+                      dataType="i4"
+                      name="crime_gravity" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB]"
+                  isErrorOut="true"
+                  name="Output errori origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[participant_id]"
+                      name="participant_id" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[custody_id]"
+                      name="custody_id" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output errori origine OLE DB].Columns[date_id]"
+                      name="date_id" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Read Date"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origine OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;7"
+              description="Origine OLE DB"
+              name="Read Date"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[Group_ID_10].[Date]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variabile che contiene il comando SQL da eseguire."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mapping tra i parametri nel comando SQL e le variabili."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 0\Read Date.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  connectionManagerRefId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB]"
+                  name="Output origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[date_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[date_id]"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[date_id]"
+                      name="date_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[date]"
+                      length="10"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[date]"
+                      name="date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[year]"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[year]"
+                      name="year"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[date_id]"
+                      dataType="i4"
+                      name="date_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[date]"
+                      dataType="wstr"
+                      length="10"
+                      name="date" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[day]"
+                      dataType="i4"
+                      name="day" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[month]"
+                      dataType="i4"
+                      name="month" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[year]"
+                      dataType="i4"
+                      name="year" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      name="quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].ExternalColumns[weekday]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      name="weekday" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB]"
+                  isErrorOut="true"
+                  name="Output errori origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[date_id]"
+                      name="date_id" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[date]"
+                      name="date" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output errori origine OLE DB].Columns[year]"
+                      name="year" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Read Participant"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origine OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;7"
+              description="Origine OLE DB"
+              name="Read Participant"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[Group_ID_10].[Participant]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variabile che contiene il comando SQL da eseguire."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mapping tra i parametri nel comando SQL e le variabili."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 0\Read Participant.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  connectionManagerRefId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB]"
+                  name="Output origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_id]"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_id]"
+                      name="participant_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_age_group]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_age_group]"
+                      length="50"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_age_group]"
+                      name="participant_age_group"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_gender]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_gender]"
+                      length="50"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_gender]"
+                      name="participant_gender"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_status]"
+                      length="50"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_status]"
+                      name="participant_status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_type]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_type]"
+                      length="50"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_type]"
+                      name="participant_type"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_id]"
+                      dataType="i4"
+                      name="participant_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_age_group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="participant_age_group" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="participant_gender" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="participant_status" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].ExternalColumns[participant_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="participant_type" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB]"
+                  isErrorOut="true"
+                  name="Output errori origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_id]"
+                      name="participant_id" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_age_group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_age_group]"
+                      name="participant_age_group" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_gender]"
+                      name="participant_gender" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_status]"
+                      name="participant_status" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[participant_type]"
+                      name="participant_type" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Result assignment 0"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Destinazione file flat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Destinazione file flat"
+              localeId="1040"
+              name="Result assignment 0"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifica se i dati verranno sovrascritti o accodati nel file di destinazione."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il testo da scrivere nel file di destinazione prima della scrittura dei dati."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="Quando il qualificatore di testo è abilitato, specifica se il qualificatore di testo nei dati scritti nel file di destinazione verrà o meno preceduto da un carattere di escape."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 0\Result assignment 0.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat]"
+                  hasSideEffects="true"
+                  name="Input destinazione file flat">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].ExternalColumns[year]"
+                      lineageId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[year]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      externalMetadataColumnId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].ExternalColumns[participant_id]"
+                      lineageId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[participant_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].Columns[nCustodies]"
+                      cachedDataType="ui4"
+                      cachedName="nCustodies"
+                      cachedSortKeyPosition="-2"
+                      externalMetadataColumnId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].ExternalColumns[nCustodies]"
+                      lineageId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[nCustodies]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].ExternalColumns[year]"
+                      dataType="i4"
+                      name="year" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].ExternalColumns[participant_id]"
+                      dataType="i4"
+                      name="participant_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat].ExternalColumns[nCustodies]"
+                      dataType="ui4"
+                      name="nCustodies" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Sort Custody on participant_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort Custody on participant_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Sort Custody on participant_id.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Custody on participant_id.Inputs[Input ordinamento].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[participant_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Custody on participant_id.Inputs[Input ordinamento].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[custody_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Custody on participant_id.Inputs[Input ordinamento].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      lineageId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[date_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[participant_id]"
+                      name="participant_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[participant_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento].Columns[date_id]"
+                      name="date_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB].Columns[date_id]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Sort Date on date_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort Date on date_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Sort Date on date_id.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Date on date_id.Inputs[Input ordinamento].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[date_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Date on date_id.Inputs[Input ordinamento].Columns[date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="date"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[date]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Date on date_id.Inputs[Input ordinamento].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[year]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[date_id]"
+                      name="date_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[date_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[date]"
+                      name="date">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[date]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento].Columns[year]"
+                      name="year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Date.Outputs[Output origine OLE DB].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Sort join result on date_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort join result on date_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento].Columns[participant_age_group]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_age_group"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_age_group]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento].Columns[participant_gender]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_gender"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_gender]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento].Columns[participant_status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_status"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_status]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento].Columns[participant_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_type"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_type]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[custody_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      lineageId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[date_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_id]"
+                      name="participant_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_age_group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_age_group]"
+                      name="participant_age_group">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_age_group]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_gender]"
+                      name="participant_gender">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_gender]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_status]"
+                      name="participant_status">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_status]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[participant_type]"
+                      name="participant_type">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[participant_type]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento].Columns[date_id]"
+                      name="date_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join].Columns[date_id]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Sort on year ascending, nCustodies descending"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort on year ascending, nCustodies descending"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Inputs[Input ordinamento].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[year]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Inputs[Input ordinamento].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      lineageId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[participant_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Inputs[Input ordinamento].Columns[nCustodies]"
+                      cachedDataType="ui4"
+                      cachedName="nCustodies"
+                      lineageId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[nCustodies]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">-2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[year]"
+                      name="year"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[participant_id]"
+                      name="participant_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[participant_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[nCustodies]"
+                      dataType="ui4"
+                      lineageId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento].Columns[nCustodies]"
+                      name="nCustodies"
+                      sortKeyPosition="-2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1].Columns[nCustodies]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 0\Sort Participant on participant_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordinamento;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Ordina i dati di input in ordine crescente o decrescente quando non possono essere ordinati come la relativa origine. Ad esempio, ordinare i dati delle vendite per 'customer id' prima che vengano scritti in un file flat e recapitati a un altro reparto. Nota: questa trasformazione non è consigliata per i flussi di dati di grandi dimensioni."
+              name="Sort Participant on participant_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se la trasformazione Ordinamento rimuove le righe con valori di ordinamento duplicati."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica il numero massimo di thread da utilizzare per l'ordinamento."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 0\Sort Participant on participant_id.Inputs[Input ordinamento]"
+                  name="Input ordinamento">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Inputs[Input ordinamento].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Inputs[Input ordinamento].Columns[participant_age_group]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_age_group"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_age_group]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Inputs[Input ordinamento].Columns[participant_gender]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_gender"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_gender]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Inputs[Input ordinamento].Columns[participant_status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_status"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_status]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Inputs[Input ordinamento].Columns[participant_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="participant_type"
+                      lineageId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_type]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica le opzioni di confronto per i dati di tipo carattere."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifica il tipo di ordinamento della colonna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento]"
+                  isSorted="true"
+                  name="Output ordinamento">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_id]"
+                      name="participant_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_age_group]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_age_group]"
+                      name="participant_age_group">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_age_group]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_gender]"
+                      name="participant_gender">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_gender]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_status]"
+                      name="participant_status">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_status]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento].Columns[participant_type]"
+                      name="participant_type">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifica l'identificatore di derivazione della colonna di input associata a questa colonna di output."
+                          name="SortColumnId">#{Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB].Columns[participant_type]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Assignment 0.Paths[Output aggregazione 1]"
+              endId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Inputs[Input ordinamento]"
+              name="Output aggregazione 1"
+              startId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Outputs[Output aggregazione 1]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output merge join]"
+              endId="Package\Assignment 0\Sort join result on date_id.Inputs[Input ordinamento]"
+              name="Output merge join"
+              startId="Package\Assignment 0\Merge Join Custody and Participant.Outputs[Output merge join]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output merge join1]"
+              endId="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id.Inputs[Input aggregazione 1]"
+              name="Output merge join"
+              startId="Package\Assignment 0\Merge join result and Date.Outputs[Output merge join]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output ordinamento]"
+              endId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join sinistro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 0\Sort Custody on participant_id.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output ordinamento1]"
+              endId="Package\Assignment 0\Merge Join Custody and Participant.Inputs[Input merge join destro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 0\Sort Participant on participant_id.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output ordinamento2]"
+              endId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join sinistro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 0\Sort join result on date_id.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output ordinamento3]"
+              endId="Package\Assignment 0\Merge join result and Date.Inputs[Input merge join destro]"
+              name="Output ordinamento"
+              startId="Package\Assignment 0\Sort Date on date_id.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output ordinamento4]"
+              endId="Package\Assignment 0\Result assignment 0.Inputs[Input destinazione file flat]"
+              name="Output ordinamento"
+              startId="Package\Assignment 0\Sort on year ascending, nCustodies descending.Outputs[Output ordinamento]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output origine OLE DB]"
+              endId="Package\Assignment 0\Sort Custody on participant_id.Inputs[Input ordinamento]"
+              name="Output origine OLE DB"
+              startId="Package\Assignment 0\Read Custody.Outputs[Output origine OLE DB]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output origine OLE DB1]"
+              endId="Package\Assignment 0\Sort Participant on participant_id.Inputs[Input ordinamento]"
+              name="Output origine OLE DB"
+              startId="Package\Assignment 0\Read Participant.Outputs[Output origine OLE DB]" />
+            <path
+              refId="Package\Assignment 0.Paths[Output origine OLE DB2]"
+              endId="Package\Assignment 0\Sort Date on date_id.Inputs[Input ordinamento]"
+              name="Output origine OLE DB"
+              startId="Package\Assignment 0\Read Date.Outputs[Output origine OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Questa sezione CDATA contiene le informazioni sul layout del pacchetto e include informazioni quali coordinate (x,y), larghezza e altezza.-->
+<!--Se si modifica manualmente la sezione e si commette un errore, è possibile eliminarla. -->
+<!--Sarà comunque possibile caricare manualmente il pacchetto, ma le informazioni precedenti sul layout verranno perse e gli elementi verranno nuovamente disposti nell'area di progettazione all'interno dell'apposita finestra.-->
+<Objects
+  Version="8">
+  <!--Ogni nodo seguente conterrà proprietà che non influiscono sul comportamento di runtime.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="142,42"
+          Id="Package\Assignment 0"
+          TopLeft="190,74.3333333333334" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Assignment 0">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="174,42"
+          Id="Package\Assignment 0\Result assignment 0"
+          TopLeft="189,619" />
+        <NodeLayout
+          Size="245,42"
+          Id="Package\Assignment 0\Merge Join Custody and Participant"
+          TopLeft="55,246" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Assignment 0\Sort Date on date_id"
+          TopLeft="304,322" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\Assignment 0\Merge join result and Date"
+          TopLeft="171,396" />
+        <NodeLayout
+          Size="144,42"
+          Id="Package\Assignment 0\Read Custody"
+          TopLeft="19,88" />
+        <NodeLayout
+          Size="301,42"
+          Id="Package\Assignment 0\Sort on year ascending, nCustodies descending"
+          TopLeft="122,551" />
+        <NodeLayout
+          Size="128,42"
+          Id="Package\Assignment 0\Read Date"
+          TopLeft="322,246" />
+        <NodeLayout
+          Size="201,42"
+          Id="Package\Assignment 0\Sort join result on date_id"
+          TopLeft="60,320" />
+        <NodeLayout
+          Size="221,42"
+          Id="Package\Assignment 0\Sort Custody on participant_id"
+          TopLeft="24,160" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Assignment 0\Read Participant"
+          TopLeft="285,88" />
+        <NodeLayout
+          Size="367,42"
+          Id="Package\Assignment 0\Group by year and participant_id, Count Distinct custodies_id"
+          TopLeft="89,478" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\Assignment 0\Sort Participant on participant_id"
+          TopLeft="288,158" />
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output origine OLE DB2]"
+          TopLeft="389.25,288">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34"
+              Start="0,0"
+              End="0,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output origine OLE DB1]"
+          TopLeft="363,130">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41.5,28"
+              Start="0,0"
+              End="41.5,20.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10"
+                    Point2="0,14"
+                    Point3="4,14" />
+                  <mssgle:LineSegment
+                    End="37.5,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="37.5,14"
+                    Point2="41.5,14"
+                    Point3="41.5,18" />
+                  <mssgle:LineSegment
+                    End="41.5,20.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output origine OLE DB]"
+          TopLeft="91,130">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="43.5,30"
+              Start="0,0"
+              End="43.5,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11"
+                    Point2="0,15"
+                    Point3="4,15" />
+                  <mssgle:LineSegment
+                    End="39.5,15" />
+                  <mssgle:CubicBezierSegment
+                    Point1="39.5,15"
+                    Point2="43.5,15"
+                    Point3="43.5,19" />
+                  <mssgle:LineSegment
+                    End="43.5,22.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output ordinamento4]"
+          TopLeft="274.25,593">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26"
+              Start="0,0"
+              End="0,18.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output ordinamento3]"
+          TopLeft="392.5,364">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-86.8333333333334,32"
+              Start="0,0"
+              End="-86.8333333333334,24.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.0505836575875" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.0505836575875"
+                    Point2="0,19.0505836575875"
+                    Point3="-4,19.0505836575875" />
+                  <mssgle:LineSegment
+                    End="-82.8333333333334,19.0505836575875" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-82.8333333333334,19.0505836575875"
+                    Point2="-86.8333333333334,19.0505836575875"
+                    Point3="-86.8333333333334,23.0505836575875" />
+                  <mssgle:LineSegment
+                    End="-86.8333333333334,24.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output ordinamento2]"
+          TopLeft="160.5,362">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="79.8333333333333,34"
+              Start="0,0"
+              End="79.8333333333333,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.2412451361868" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.2412451361868"
+                    Point2="0,20.2412451361868"
+                    Point3="4,20.2412451361868" />
+                  <mssgle:LineSegment
+                    End="75.8333333333333,20.2412451361868" />
+                  <mssgle:CubicBezierSegment
+                    Point1="75.8333333333333,20.2412451361868"
+                    Point2="79.8333333333333,20.2412451361868"
+                    Point3="79.8333333333333,24.2412451361868" />
+                  <mssgle:LineSegment
+                    End="79.8333333333333,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output ordinamento1]"
+          TopLeft="404.5,200">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-187.5,46"
+              Start="0,0"
+              End="-187.5,38.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.4209245742092" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.4209245742092"
+                    Point2="0,27.4209245742092"
+                    Point3="-4,27.4209245742092" />
+                  <mssgle:LineSegment
+                    End="-183.5,27.4209245742092" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-183.5,27.4209245742092"
+                    Point2="-187.5,27.4209245742092"
+                    Point3="-187.5,31.4209245742092" />
+                  <mssgle:LineSegment
+                    End="-187.5,38.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output ordinamento]"
+          TopLeft="136.25,202">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44"
+              Start="0,0"
+              End="0,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output merge join1]"
+          TopLeft="272.75,438">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40"
+              Start="0,0"
+              End="0,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output merge join]"
+          TopLeft="177.5,288">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-17,32"
+              Start="0,0"
+              End="-17,24.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12"
+                    Point2="0,16"
+                    Point3="-4,16" />
+                  <mssgle:LineSegment
+                    End="-13,16" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-13,16"
+                    Point2="-17,16"
+                    Point3="-17,20" />
+                  <mssgle:LineSegment
+                    End="-17,24.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 0.Paths[Output aggregazione 1]"
+          TopLeft="272.5,520">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31"
+              Start="0,0"
+              End="0,23.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Assignment 0\Read Custody">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Assignment 0\Read Date">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Assignment 0\Read Participant">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

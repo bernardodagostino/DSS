@@ -1,0 +1,2813 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2023 4:30:23 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-LUCA"
+  DTS:CreatorName="DESKTOP-LUCA\User"
+  DTS:DTSID="{BDBC2875-4298-4D89-8E59-321E2C8F5762}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5314.0"
+  DTS:LocaleID="1040"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{E1AFD96A-1BC4-4B51-A7D9-07480806C66E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:Description="assignment 2"
+      DTS:DTSID="{C058DF42-7192-492B-9353-F1E7D0D212C7}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="2057"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\uni\projects\lds\LDS_Part2_group10\project_part2\res_assign_2.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="month"
+              DTS:DTSID="{878B9B4A-B0CF-4A6F-B674-7F9485A47483}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="year"
+              DTS:DTSID="{0AF28F66-2041-48E0-B465-463CF6D1795D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="crime_gravity_month"
+              DTS:DTSID="{053E41FB-DECA-4EDA-8ECD-11629F1353D7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="crime_gravity_year"
+              DTS:DTSID="{786927CD-116D-4B1E-A1DE-DCD8EF028BBE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="4"
+              DTS:TextQualified="True"
+              DTS:ObjectName="monthly_percentage"
+              DTS:DTSID="{9364046D-3823-4AFD-8459-5E3818C4271B}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E02C04F4-ED58-4BAA-B42B-0052FCD5F994}"
+      DTS:ObjectName="lds.di.unipi.it.Group_ID_10_DB.Group_ID_10">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=lds.di.unipi.it;User ID=Group_ID_10;Initial Catalog=Group_ID_10_DB;Provider=SQLOLEDB.1;Persist Security Info=True;Application Name=SSIS-Package-{E02C04F4-ED58-4BAA-B42B-0052FCD5F994}lds.di.unipi.it.Group_ID_10_DB.Group_ID_10;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{72DCEAAF-B4BD-4D54-9FFE-072EA3D7E1A9}"
+      DTS:ObjectName="lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=lds.di.unipi.it;User ID=Group_ID_10;Initial Catalog=Group_ID_10_DB;Provider=SQLOLEDB.1;Persist Security Info=True;Application Name=SSIS-Package1-{72DCEAAF-B4BD-4D54-9FFE-072EA3D7E1A9}lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 1;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2qS8VuDVL0+ODaRBjG4qbAAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAB75yIHJAhkFGoYR5qznW7jytmoCT2gu5ckUGXedaxHkwAAAAAOgAAAAAIAACAAAADzMjmU3qdn1P+n7Lsu0hZhlzjeTqpbBS3mM3R59Iwx6CAAAAA5m8wsMeoyFgmvzzXqBEj+QgT5NF3YcgXwKfcZD76g2EAAAABBo5zYGBByE9i+9yVTLQJJYBYoM5lP1NY9rHnqea9Xlypb8QfBlpFw2eOY1NezGV0L3xgICgeXSFNr7lLDTOlI</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 2]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{13CA896B-C906-466E-AA57-6F1220ECA646}"
+      DTS:ObjectName="lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=lds.di.unipi.it;User ID=Group_ID_10;Initial Catalog=Group_ID_10_DB;Provider=SQLOLEDB.1;Persist Security Info=True;Application Name=SSIS-Package1-{13CA896B-C906-466E-AA57-6F1220ECA646}lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 2;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2qS8VuDVL0+ODaRBjG4qbAAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAABbFNU7uGjGgTrzJOw7bwmE/aAo1ICDAHGqZ0cac+rg2gAAAAAOgAAAAAIAACAAAABzuzf32O39gtSdhKZV4S9tSfJxZ6kObasMN8Kb66tmHCAAAACM8p8LgWdqSDyqBUsznBFOOhuXrHA91tz10qLesO9blkAAAAC/xuO9tLqd9za1pX1XCaQlhVc0+qxru7qDaUD0BDO94ETCIuD4WUJlzU0MnboRYPqLPvoLNMxPa3IBLfeGQb/p</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 3]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{8CC84A9D-FB0B-4A79-8757-899183E5AFED}"
+      DTS:ObjectName="lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 3">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=lds.di.unipi.it;User ID=Group_ID_10;Initial Catalog=Group_ID_10_DB;Provider=SQLOLEDB.1;Persist Security Info=True;Application Name=SSIS-Package1-{8CC84A9D-FB0B-4A79-8757-899183E5AFED}lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 3;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2qS8VuDVL0+ODaRBjG4qbAAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAAN5duwnz3yg5VUQZBlTNLWxlWJnzD85XdjlU9sJaxreQAAAAAOgAAAAAIAACAAAAAWTTCuAKjW5mOGqlzrCU7FygzBVg3rnkAm1uwDTPt73CAAAADipWogVhOE62VJz0spslJWSazybeD71Pcw9JSxlJyVCkAAAACC5vb6gdFIJYdWYcMStbn9epTa2eWjpRWmweB6nuu2O9Av1dY4UPYMDxgfNgWOb2BI4Sq6L8rBRp3qU5CFz+5J</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Assignment 2"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Attività Flusso di dati"
+      DTS:DTSID="{57B5E88E-EE9C-4941-8219-60D7C8B96E62}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Assignment 2"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Assignment 2\Group by month and year, sum crime_gravity"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Group by month and year, sum crime_gravity"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Group by month and year, sum crime_gravity.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Group by month and year, sum crime_gravity.Inputs[Aggregate Input 1].Columns[month]"
+                      cachedDataType="i4"
+                      cachedName="month"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[month]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Group by month and year, sum crime_gravity.Inputs[Aggregate Input 1].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[year]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Group by month and year, sum crime_gravity.Inputs[Aggregate Input 1].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[crime_gravity]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[month]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[month]"
+                      name="month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[month]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[year]"
+                      name="year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[year]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[crime_gravity_month]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[crime_gravity_month]"
+                      name="crime_gravity_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[crime_gravity]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Group by year, sum crime_gravity"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Group by year, sum crime_gravity"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Group by year, sum crime_gravity.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Group by year, sum crime_gravity.Inputs[Aggregate Input 1].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[year]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Group by year, sum crime_gravity.Inputs[Aggregate Input 1].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[crime_gravity]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[year]"
+                      name="year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[year]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[crime_gravity_year]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[crime_gravity_year]"
+                      name="crime_gravity_year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[crime_gravity]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Merge Join Custody and Date"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combine two sorted data flows into one using the FULL, LEFT, or INNER join. We recommend this transformation when data flows can be sorted at their sources."
+              name="Merge Join Custody and Date"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of join to perform."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of columns in the ordering key."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the null values are treated as equal values."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates the requested maximum buffers per input before blocking."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Left Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Left Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Left Input].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[date_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Left Input].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[custody_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Left Input].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[crime_gravity]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Right Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Right Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Right Input].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[date_id]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Right Input].Columns[month]"
+                      cachedDataType="i4"
+                      cachedName="month"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[month]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Right Input].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[year]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output]"
+                  name="Merge Join Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Left Input].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[crime_gravity]"
+                      name="crime_gravity">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Left Input].Columns[crime_gravity]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[month]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[month]"
+                      name="month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Right Input].Columns[month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[year]"
+                      name="year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Right Input].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Merge Join year-month"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combine two sorted data flows into one using the FULL, LEFT, or INNER join. We recommend this transformation when data flows can be sorted at their sources."
+              name="Merge Join year-month"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of join to perform."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of columns in the ordering key."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the null values are treated as equal values."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates the requested maximum buffers per input before blocking."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Left Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Left Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Left Input].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[year]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Left Input].Columns[month]"
+                      cachedDataType="i4"
+                      cachedName="month"
+                      lineageId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[month]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Left Input].Columns[crime_gravity_month]"
+                      cachedDataType="i8"
+                      cachedName="crime_gravity_month"
+                      lineageId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[crime_gravity_month]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Right Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Right Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Right Input].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Assignment 2\Sort on year 1.Outputs[Sort Output].Columns[year]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Right Input].Columns[crime_gravity_year]"
+                      cachedDataType="i8"
+                      cachedName="crime_gravity_year"
+                      lineageId="Package\Assignment 2\Sort on year 1.Outputs[Sort Output].Columns[crime_gravity_year]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output]"
+                  isSorted="true"
+                  name="Merge Join Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[month]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[month]"
+                      name="month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Left Input].Columns[month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[year]"
+                      name="year"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Left Input].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_month]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_month]"
+                      name="crime_gravity_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Left Input].Columns[crime_gravity_month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_year]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_year]"
+                      name="crime_gravity_year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Right Input].Columns[crime_gravity_year]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\monthly_percentage"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonna derivata;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;0"
+              description="Crea nuovi valori di colonna applicando espressioni alle colonne di input della trasformazione. Creare nuove colonne oppure sovrascrivere quelle esistenti. Ad esempio, concatenare i valori delle colonne 'first name' e 'last name' per creare una colonna 'full name'."
+              name="monthly_percentage"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\monthly_percentage.Inputs[Input colonna derivata]"
+                  description="Input della trasformazione Colonna derivata"
+                  name="Input colonna derivata">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\monthly_percentage.Inputs[Input colonna derivata].Columns[crime_gravity_month]"
+                      cachedDataType="i8"
+                      cachedName="crime_gravity_month"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_month]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\monthly_percentage.Inputs[Input colonna derivata].Columns[crime_gravity_year]"
+                      cachedDataType="i8"
+                      cachedName="crime_gravity_year"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_year]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\monthly_percentage.Outputs[Output colonna derivata]"
+                  description="Output predefinito della trasformazione Colonna derivata"
+                  exclusionGroup="1"
+                  name="Output colonna derivata"
+                  synchronousInputId="Package\Assignment 2\monthly_percentage.Inputs[Input colonna derivata]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\monthly_percentage.Outputs[Output colonna derivata].Columns[monthly_percentage]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Calcolo"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Assignment 2\monthly_percentage.Outputs[Output colonna derivata].Columns[monthly_percentage]"
+                      name="monthly_percentage"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Espressione colonna derivata"
+                          name="Expression">100 * ((DT_R4)#{Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_month]}) / ((DT_R4)#{Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_year]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Espressione descrittiva colonna derivata"
+                          expressionType="Notify"
+                          name="FriendlyExpression">100 * ((DT_R4)crime_gravity_month) / ((DT_R4)crime_gravity_year)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Assignment 2\monthly_percentage.Outputs[Output errori colonna derivata]"
+                  description="Output degli errori della trasformazione Colonna derivata"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori colonna derivata"
+                  synchronousInputId="Package\Assignment 2\monthly_percentage.Inputs[Input colonna derivata]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\monthly_percentage.Outputs[Output errori colonna derivata].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\monthly_percentage.Outputs[Output errori colonna derivata].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 2\monthly_percentage.Outputs[Output errori colonna derivata].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\monthly_percentage.Outputs[Output errori colonna derivata].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Multicast"
+              componentClassID="Microsoft.Multicast"
+              contactInfo="Multicast;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;0"
+              description="Distribuisce ogni riga di input a ogni riga di uno o più output. Ad esempio, creare un nuovo ramo del flusso di dati per creare una copia dei dati in modo che sia possibile mascherare alcuni valori prima di condividerli con partner esterni."
+              name="Multicast">
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Multicast.Inputs[Multicast Input 1]"
+                  name="Multicast Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Multicast.Outputs[Multicast Output 1]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 1"
+                  synchronousInputId="Package\Assignment 2\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Assignment 2\Multicast.Outputs[Output multicast 1]"
+                  deleteOutputOnPathDetached="true"
+                  name="Output multicast 1"
+                  synchronousInputId="Package\Assignment 2\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Assignment 2\Multicast.Outputs[Output multicast 2]"
+                  dangling="true"
+                  deleteOutputOnPathDetached="true"
+                  name="Output multicast 2"
+                  synchronousInputId="Package\Assignment 2\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Read Custody"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Read Custody"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Group_ID_10].[Custody]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 2\Read Custody.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[custody_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[custody_id]"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[custody_id]"
+                      name="custody_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[incident_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[incident_id]"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[incident_id]"
+                      name="incident_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[date_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[date_id]"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[date_id]"
+                      name="date_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[geo_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[geo_id]"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[geo_id]"
+                      name="geo_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[gun_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[gun_id]"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[gun_id]"
+                      name="gun_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[participant_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[participant_id]"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[participant_id]"
+                      name="participant_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[crime_gravity]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[crime_gravity]"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[crime_gravity]"
+                      name="crime_gravity"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[custody_id]"
+                      dataType="i4"
+                      name="custody_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[incident_id]"
+                      dataType="i4"
+                      name="incident_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[date_id]"
+                      dataType="i4"
+                      name="date_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[geo_id]"
+                      dataType="i4"
+                      name="geo_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[gun_id]"
+                      dataType="i4"
+                      name="gun_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[participant_id]"
+                      dataType="i4"
+                      name="participant_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].ExternalColumns[crime_gravity]"
+                      dataType="i4"
+                      name="crime_gravity" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[custody_id]"
+                      name="custody_id" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[incident_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[incident_id]"
+                      name="incident_id" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[date_id]"
+                      name="date_id" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[geo_id]"
+                      name="geo_id" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[gun_id]"
+                      name="gun_id" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[participant_id]"
+                      name="participant_id" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[crime_gravity]"
+                      name="crime_gravity" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Read Date"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Read Date"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[Group_ID_10].[Date]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 2\Read Date.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[lds.di.unipi.it.Group_ID_10_DB.Group_ID_10 1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[date_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[date_id]"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[date_id]"
+                      name="date_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[date]"
+                      length="10"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[date]"
+                      name="date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[day]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[day]"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[day]"
+                      name="day"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[month]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[month]"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[month]"
+                      name="month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[year]"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[year]"
+                      name="year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[quarter]"
+                      length="6"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[quarter]"
+                      name="quarter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[weekday]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[weekday]"
+                      length="9"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[weekday]"
+                      name="weekday"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[date_id]"
+                      dataType="i4"
+                      name="date_id" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[date]"
+                      dataType="wstr"
+                      length="10"
+                      name="date" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[day]"
+                      dataType="i4"
+                      name="day" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[month]"
+                      dataType="i4"
+                      name="month" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[year]"
+                      dataType="i4"
+                      name="year" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      name="quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].ExternalColumns[weekday]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      name="weekday" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[date_id]"
+                      name="date_id" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[date]"
+                      name="date" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[day]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[day]"
+                      name="day" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[month]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[month]"
+                      name="month" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[year]"
+                      name="year" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[quarter]"
+                      name="quarter" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[weekday]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[weekday]"
+                      name="weekday" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Result Assignment 2"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Destinazione file flat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Destinazione file flat"
+              localeId="2057"
+              name="Result Assignment 2"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifica se i dati verranno sovrascritti o accodati nel file di destinazione."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifica il testo da scrivere nel file di destinazione prima della scrittura dei dati."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="Quando il qualificatore di testo è abilitato, specifica se il qualificatore di testo nei dati scritti nel file di destinazione verrà o meno preceduto da un carattere di escape."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Assignment 2\Result Assignment 2.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat]"
+                  hasSideEffects="true"
+                  name="Input destinazione file flat">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].Columns[month]"
+                      cachedDataType="i4"
+                      cachedName="month"
+                      externalMetadataColumnId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[month]"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[month]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[year]"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[year]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].Columns[crime_gravity_month]"
+                      cachedDataType="i8"
+                      cachedName="crime_gravity_month"
+                      externalMetadataColumnId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[crime_gravity_month]"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_month]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].Columns[crime_gravity_year]"
+                      cachedDataType="i8"
+                      cachedName="crime_gravity_year"
+                      externalMetadataColumnId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[crime_gravity_year]"
+                      lineageId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output].Columns[crime_gravity_year]" />
+                    <inputColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].Columns[monthly_percentage]"
+                      cachedDataType="r4"
+                      cachedName="monthly_percentage"
+                      externalMetadataColumnId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[monthly_percentage]"
+                      lineageId="Package\Assignment 2\monthly_percentage.Outputs[Output colonna derivata].Columns[monthly_percentage]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[month]"
+                      dataType="i4"
+                      name="month" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[year]"
+                      dataType="i4"
+                      name="year" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[crime_gravity_month]"
+                      dataType="i8"
+                      name="crime_gravity_month" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[crime_gravity_year]"
+                      dataType="i8"
+                      name="crime_gravity_year" />
+                    <externalMetadataColumn
+                      refId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat].ExternalColumns[monthly_percentage]"
+                      dataType="r4"
+                      name="monthly_percentage" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Sort Custody on date_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort Custody on date_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[custody_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input].Columns[incident_id]"
+                      cachedDataType="i4"
+                      cachedName="incident_id"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[incident_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[date_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input].Columns[geo_id]"
+                      cachedDataType="i4"
+                      cachedName="geo_id"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[geo_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input].Columns[gun_id]"
+                      cachedDataType="i4"
+                      cachedName="gun_id"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[gun_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input].Columns[participant_id]"
+                      cachedDataType="i4"
+                      cachedName="participant_id"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[participant_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[crime_gravity]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[incident_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[incident_id]"
+                      name="incident_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[incident_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[date_id]"
+                      name="date_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[date_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[geo_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[geo_id]"
+                      name="geo_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[geo_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[gun_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[gun_id]"
+                      name="gun_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[gun_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[participant_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[participant_id]"
+                      name="participant_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[participant_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output].Columns[crime_gravity]"
+                      name="crime_gravity">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output].Columns[crime_gravity]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Sort Date on date_id"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort Date on date_id"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input].Columns[date_id]"
+                      cachedDataType="i4"
+                      cachedName="date_id"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[date_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input].Columns[date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="date"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[date]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input].Columns[day]"
+                      cachedDataType="i4"
+                      cachedName="day"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[day]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input].Columns[month]"
+                      cachedDataType="i4"
+                      cachedName="month"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[month]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[year]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input].Columns[quarter]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="6"
+                      cachedName="quarter"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[quarter]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input].Columns[weekday]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="9"
+                      cachedName="weekday"
+                      lineageId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[weekday]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[date_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[date_id]"
+                      name="date_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[date_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[date]"
+                      name="date">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[date]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[day]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[day]"
+                      name="day">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[day]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[month]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[month]"
+                      name="month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[year]"
+                      name="year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="6"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[quarter]"
+                      name="quarter">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[quarter]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[weekday]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      lineageId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output].Columns[weekday]"
+                      name="weekday">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Read Date.Outputs[OLE DB Source Output].Columns[weekday]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Sort on year"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort on year"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Sort on year.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year.Inputs[Sort Input].Columns[month]"
+                      cachedDataType="i4"
+                      cachedName="month"
+                      lineageId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[month]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year.Inputs[Sort Input].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[year]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year.Inputs[Sort Input].Columns[crime_gravity_month]"
+                      cachedDataType="i8"
+                      cachedName="crime_gravity_month"
+                      lineageId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[crime_gravity_month]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Sort on year.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[month]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[month]"
+                      name="month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[year]"
+                      name="year"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[crime_gravity_month]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 2\Sort on year.Outputs[Sort Output].Columns[crime_gravity_month]"
+                      name="crime_gravity_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[crime_gravity_month]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Sort on year 1"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort on year 1"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Sort on year 1.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year 1.Inputs[Sort Input].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[year]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year 1.Inputs[Sort Input].Columns[crime_gravity_year]"
+                      cachedDataType="i8"
+                      cachedName="crime_gravity_year"
+                      lineageId="Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[crime_gravity_year]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Sort on year 1.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year 1.Outputs[Sort Output].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort on year 1.Outputs[Sort Output].Columns[year]"
+                      name="year"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year 1.Outputs[Sort Output].Columns[crime_gravity_year]"
+                      dataType="i8"
+                      lineageId="Package\Assignment 2\Sort on year 1.Outputs[Sort Output].Columns[crime_gravity_year]"
+                      name="crime_gravity_year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1].Columns[crime_gravity_year]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Assignment 2\Sort on year and month"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort on year and month"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Assignment 2\Sort on year and month.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year and month.Inputs[Sort Input].Columns[custody_id]"
+                      cachedDataType="i4"
+                      cachedName="custody_id"
+                      lineageId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[custody_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year and month.Inputs[Sort Input].Columns[crime_gravity]"
+                      cachedDataType="i4"
+                      cachedName="crime_gravity"
+                      lineageId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[crime_gravity]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year and month.Inputs[Sort Input].Columns[month]"
+                      cachedDataType="i4"
+                      cachedName="month"
+                      lineageId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[month]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Assignment 2\Sort on year and month.Inputs[Sort Input].Columns[year]"
+                      cachedDataType="i4"
+                      cachedName="year"
+                      lineageId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[year]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[custody_id]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[custody_id]"
+                      name="custody_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[custody_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[crime_gravity]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[crime_gravity]"
+                      name="crime_gravity">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[crime_gravity]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[month]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[month]"
+                      name="month"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[year]"
+                      dataType="i4"
+                      lineageId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output].Columns[year]"
+                      name="year"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output].Columns[year]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Assignment 2.Paths[Aggregate Output 1]"
+              endId="Package\Assignment 2\Sort on year 1.Inputs[Sort Input]"
+              name="Aggregate Output 1"
+              startId="Package\Assignment 2\Group by year, sum crime_gravity.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\Assignment 2.Paths[Aggregate Output 11]"
+              endId="Package\Assignment 2\Sort on year.Inputs[Sort Input]"
+              name="Aggregate Output 1"
+              startId="Package\Assignment 2\Group by month and year, sum crime_gravity.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\Assignment 2.Paths[Merge Join Output]"
+              endId="Package\Assignment 2\Sort on year and month.Inputs[Sort Input]"
+              name="Merge Join Output"
+              startId="Package\Assignment 2\Merge Join Custody and Date.Outputs[Merge Join Output]" />
+            <path
+              refId="Package\Assignment 2.Paths[Merge Join Output1]"
+              endId="Package\Assignment 2\monthly_percentage.Inputs[Input colonna derivata]"
+              name="Merge Join Output"
+              startId="Package\Assignment 2\Merge Join year-month.Outputs[Merge Join Output]" />
+            <path
+              refId="Package\Assignment 2.Paths[Multicast Output 1]"
+              endId="Package\Assignment 2\Group by month and year, sum crime_gravity.Inputs[Aggregate Input 1]"
+              name="Multicast Output 1"
+              startId="Package\Assignment 2\Multicast.Outputs[Multicast Output 1]" />
+            <path
+              refId="Package\Assignment 2.Paths[OLE DB Source Output]"
+              endId="Package\Assignment 2\Sort Custody on date_id.Inputs[Sort Input]"
+              name="OLE DB Source Output"
+              startId="Package\Assignment 2\Read Custody.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Assignment 2.Paths[OLE DB Source Output1]"
+              endId="Package\Assignment 2\Sort Date on date_id.Inputs[Sort Input]"
+              name="OLE DB Source Output"
+              startId="Package\Assignment 2\Read Date.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Assignment 2.Paths[Output colonna derivata]"
+              endId="Package\Assignment 2\Result Assignment 2.Inputs[Input destinazione file flat]"
+              name="Output colonna derivata"
+              startId="Package\Assignment 2\monthly_percentage.Outputs[Output colonna derivata]" />
+            <path
+              refId="Package\Assignment 2.Paths[Output multicast 1]"
+              endId="Package\Assignment 2\Group by year, sum crime_gravity.Inputs[Aggregate Input 1]"
+              name="Output multicast 1"
+              startId="Package\Assignment 2\Multicast.Outputs[Output multicast 1]" />
+            <path
+              refId="Package\Assignment 2.Paths[Sort Output]"
+              endId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Right Input]"
+              name="Sort Output"
+              startId="Package\Assignment 2\Sort Date on date_id.Outputs[Sort Output]" />
+            <path
+              refId="Package\Assignment 2.Paths[Sort Output1]"
+              endId="Package\Assignment 2\Merge Join Custody and Date.Inputs[Merge Join Left Input]"
+              name="Sort Output"
+              startId="Package\Assignment 2\Sort Custody on date_id.Outputs[Sort Output]" />
+            <path
+              refId="Package\Assignment 2.Paths[Sort Output2]"
+              endId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Left Input]"
+              name="Sort Output"
+              startId="Package\Assignment 2\Sort on year.Outputs[Sort Output]" />
+            <path
+              refId="Package\Assignment 2.Paths[Sort Output3]"
+              endId="Package\Assignment 2\Merge Join year-month.Inputs[Merge Join Right Input]"
+              name="Sort Output"
+              startId="Package\Assignment 2\Sort on year 1.Outputs[Sort Output]" />
+            <path
+              refId="Package\Assignment 2.Paths[Sort Output4]"
+              endId="Package\Assignment 2\Multicast.Inputs[Multicast Input 1]"
+              name="Sort Output"
+              startId="Package\Assignment 2\Sort on year and month.Outputs[Sort Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Questa sezione CDATA contiene le informazioni sul layout del pacchetto e include informazioni quali coordinate (x,y), larghezza e altezza.-->
+<!--Se si modifica manualmente la sezione e si commette un errore, è possibile eliminarla. -->
+<!--Sarà comunque possibile caricare manualmente il pacchetto, ma le informazioni precedenti sul layout verranno perse e gli elementi verranno nuovamente disposti nell'area di progettazione all'interno dell'apposita finestra.-->
+<Objects
+  Version="8">
+  <!--Ogni nodo seguente conterrà proprietà che non influiscono sul comportamento di runtime.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="142,42"
+          Id="Package\Assignment 2"
+          TopLeft="114,77" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Assignment 2">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="128,42"
+          Id="Package\Assignment 2\Read Date"
+          TopLeft="476.999992996455,221" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Assignment 2\Result Assignment 2"
+          TopLeft="332,1001" />
+        <NodeLayout
+          Size="120,42"
+          Id="Package\Assignment 2\Multicast"
+          TopLeft="371,555" />
+        <NodeLayout
+          Size="239,42"
+          Id="Package\Assignment 2\Group by year, sum crime_gravity"
+          TopLeft="480.645801296769,686.86403216388" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Assignment 2\monthly_percentage"
+          TopLeft="334,933" />
+        <NodeLayout
+          Size="137,42"
+          Id="Package\Assignment 2\Sort on year"
+          TopLeft="171.755945194602,760.309938005445" />
+        <NodeLayout
+          Size="191,42"
+          Id="Package\Assignment 2\Sort on year and month"
+          TopLeft="336.749993171543,470.842102852472" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Assignment 2\Sort Date on date_id"
+          TopLeft="459.999993234873,295.999997705222" />
+        <NodeLayout
+          Size="144,42"
+          Id="Package\Assignment 2\Read Custody"
+          TopLeft="234.999999731779,220.999999940395" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Assignment 2\Merge Join Custody and Date"
+          TopLeft="322.999996572733,379.666661898295" />
+        <NodeLayout
+          Size="192,42"
+          Id="Package\Assignment 2\Sort Custody on date_id"
+          TopLeft="218,294.999997735024" />
+        <NodeLayout
+          Size="146,42"
+          Id="Package\Assignment 2\Sort on year 1"
+          TopLeft="527.642845804138,760.310776166175" />
+        <NodeLayout
+          Size="293,42"
+          Id="Package\Assignment 2\Group by month and year, sum crime_gravity"
+          TopLeft="97.81249343697,684.355259742413" />
+        <NodeLayout
+          Size="188,47"
+          Id="Package\Assignment 2\Merge Join year-month"
+          TopLeft="331.357125898558,861.107766246599" />
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Sort Output4]"
+          TopLeft="431.624996585771,512.842102852472">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.157897147528"
+              Start="0,0"
+              End="0,34.657897147528">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.657897147528" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Sort Output3]"
+          TopLeft="600.642845804138,802.310776166175">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-145.28571990558,58.7969900804241"
+              Start="0,0"
+              End="-145.28571990558,51.2969900804241">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.9804877693662" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.9804877693662"
+                    Point2="0,34.9804877693662"
+                    Point3="-4,34.9804877693662" />
+                  <mssgle:LineSegment
+                    End="-141.28571990558,34.9804877693662" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-141.28571990558,34.9804877693662"
+                    Point2="-145.28571990558,34.9804877693662"
+                    Point3="-145.28571990558,38.9804877693662" />
+                  <mssgle:LineSegment
+                    End="-145.28571990558,51.2969900804241" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Sort Output2]"
+          TopLeft="240.255945194602,802.309938005445">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="155.101180703956,58.797828241154"
+              Start="0,0"
+              End="155.101180703956,51.297828241154">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.9809864219524" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.9809864219524"
+                    Point2="0,34.9809864219524"
+                    Point3="4,34.9809864219524" />
+                  <mssgle:LineSegment
+                    End="151.101180703956,34.9809864219524" />
+                  <mssgle:CubicBezierSegment
+                    Point1="151.101180703956,34.9809864219524"
+                    Point2="155.101180703956,34.9809864219524"
+                    Point3="155.101180703956,38.9809864219524" />
+                  <mssgle:LineSegment
+                    End="155.101180703956,51.297828241154" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Sort Output1]"
+          TopLeft="314,336.999997735024">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="82.6666632393997,42.666664163271"
+              Start="0,0"
+              End="82.6666632393997,35.166664163271">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.4126243095054" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.4126243095054"
+                    Point2="0,25.4126243095054"
+                    Point3="4,25.4126243095054" />
+                  <mssgle:LineSegment
+                    End="78.6666632393997,25.4126243095054" />
+                  <mssgle:CubicBezierSegment
+                    Point1="78.6666632393997,25.4126243095054"
+                    Point2="82.6666632393997,25.4126243095054"
+                    Point3="82.6666632393997,29.4126243095054" />
+                  <mssgle:LineSegment
+                    End="82.6666632393997,35.166664163271" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Sort Output]"
+          TopLeft="548.499993234873,337.999997705222">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-82.1666633288067,41.666664193073"
+              Start="0,0"
+              End="-82.1666633288067,34.166664193073">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.8170159100554" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.8170159100554"
+                    Point2="0,24.8170159100554"
+                    Point3="-4,24.8170159100554" />
+                  <mssgle:LineSegment
+                    End="-78.1666633288067,24.8170159100554" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-78.1666633288067,24.8170159100554"
+                    Point2="-82.1666633288067,24.8170159100554"
+                    Point3="-82.1666633288067,28.8170159100554" />
+                  <mssgle:LineSegment
+                    End="-82.1666633288067,34.166664193073" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Output multicast 1]"
+          TopLeft="449.666666666667,597">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="150.479134630102,89.86403216388"
+              Start="0,0"
+              End="150.479134630102,82.36403216388">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.6550657510563" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.6550657510563"
+                    Point2="0,36.6550657510563"
+                    Point3="4,36.6550657510563" />
+                  <mssgle:LineSegment
+                    End="146.479134630102,36.6550657510563" />
+                  <mssgle:CubicBezierSegment
+                    Point1="146.479134630102,36.6550657510563"
+                    Point2="150.479134630102,36.6550657510563"
+                    Point3="150.479134630102,40.6550657510563" />
+                  <mssgle:LineSegment
+                    End="150.479134630102,82.36403216388" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Output colonna derivata]"
+          TopLeft="420.5,975">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26"
+              Start="0,0"
+              End="0,18.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[OLE DB Source Output1]"
+          TopLeft="544.749993115664,263">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.999997705222"
+              Start="0,0"
+              End="0,25.499997705222">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.499997705222" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[OLE DB Source Output]"
+          TopLeft="310.499999865889,262.999999940395">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.999997794629"
+              Start="0,0"
+              End="0,24.499997794629">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.499997794629" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Multicast Output 1]"
+          TopLeft="412.333333333333,597">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-168.020839896363,87.355259742413"
+              Start="0,0"
+              End="-168.020839896363,79.855259742413">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.6317506844053" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.6317506844053"
+                    Point2="0,35.6317506844053"
+                    Point3="-4,35.6317506844053" />
+                  <mssgle:LineSegment
+                    End="-164.020839896363,35.6317506844053" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-164.020839896363,35.6317506844053"
+                    Point2="-168.020839896363,35.6317506844053"
+                    Point3="-168.020839896363,39.6317506844053" />
+                  <mssgle:LineSegment
+                    End="-168.020839896363,79.855259742413" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Merge Join Output1]"
+          TopLeft="423.428562949279,908.107766246599">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.892233753401"
+              Start="0,0"
+              End="0,17.392233753401">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.392233753401" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Merge Join Output]"
+          TopLeft="431.874994872138,421.666661898295">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.175440954177"
+              Start="0,0"
+              End="0,41.675440954177">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.675440954177" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Aggregate Output 11]"
+          TopLeft="242.284219315786,726.355259742413">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.9546782630321"
+              Start="0,0"
+              End="0,26.4546782630321">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.4546782630321" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Assignment 2.Paths[Aggregate Output 1]"
+          TopLeft="600.394323550453,728.86403216388">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.446744002295"
+              Start="0,0"
+              End="0,23.946744002295">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.946744002295" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Assignment 2\Read Date">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Assignment 2\Read Custody">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,5 @@
+We have added the files:
+- correct_geography.py
+- upload_geography_corrected.py
+
+Because we changed from the API we used to retrieve the Geography information to a CSV file.

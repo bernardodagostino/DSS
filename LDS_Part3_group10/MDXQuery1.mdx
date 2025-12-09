@@ -1,0 +1,18 @@
+--Show the total crime gravity for each city and the grand total with respect to the state.
+
+-- define new memebr as stete total with respect to current city
+WITH 
+MEMBER [Measures].[State Total] AS
+    (
+        [Geography].[CoordCityStateCountry].CurrentMember.Parent, 
+        [Measures].[Crime Gravity]
+    )
+-- use city total and state totals as columns 
+-- use the cities as rows
+SELECT 
+  {
+	[Measures].[Crime Gravity],
+    [Measures].[State Total]
+  } ON COLUMNS, 
+	[Geography].[CoordCityStateCountry].[City State] ON ROWS
+FROM [Group_ID_10_DB Datacube]

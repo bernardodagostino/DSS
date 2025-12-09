@@ -1,0 +1,21 @@
+--Show the percentage increase or decrease in total crime gravity answers with 
+--respect to the previous year for each age group.
+
+-- create new memember as (current year - prev year)/ prev year expressing it as a percentage
+WITH 
+MEMBER [Measures].[Change From Previouse Year] AS 
+	(
+		([Date].[DayMonthQuarterYear].currentmember , [Measures].[Crime Gravity]) -
+		([Date].[DayMonthQuarterYear].currentmember.prevmember, [Measures].[Crime Gravity])
+	) / 
+	([Date].[DayMonthQuarterYear].currentmember.prevmember, [Measures].[Crime Gravity]),
+	FORMAT_STRING = "Percent"
+-- Select the newly created memeber for the columns and the range from 2018 to 2014 on the rows 
+-- as 2013 is the last year with also the age grups
+SELECT 
+	[Measures].[Change From Previouse Year] ON COLUMNS, 
+	(
+		[Date].[DayMonthQuarterYear].[Year].&[2014]:[Date].[DayMonthQuarterYear].[Year].&[2018],
+		[Participant].[Participant Age Group].[Participant Age Group]
+	) ON ROWS
+FROM [Group_ID_10_DB Datacube]

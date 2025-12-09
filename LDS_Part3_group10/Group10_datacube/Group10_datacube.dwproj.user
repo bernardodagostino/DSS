@@ -1,0 +1,29 @@
+<AnalysisServicesUserConfiguration xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0">
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <UserIDs>
+          <ConfigurationSetting>
+            <Id>Group_ID_10_DB</Id>
+            <Name>Group_ID_10_DB</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIIWKqInw2kqvsVyJc/K64QAAAAAeAAAARwByAG8AdQBwAF8ASQBEAF8AMQAwAF8ARABCAAAAEGYAAAABAAAgAAAAGq1eLCgQslickYNhBLQZONLv3S+nZckvGeQ2d29Nz5oAAAAADoAAAAACAAAgAAAAeirNaww1ZiY4FjyX/uSpWj8P/22y579bAw9kdKnNzdMgAAAAzRvKRNTYQMUCdVZpufW9foxQsRRStL/I6YkC6qTBnsJAAAAAU7wTR/zEvt8J32Cdic1NwAxw1Ybbl0hz8rmd9nFUcD562sZegUBkS/3R5QN55SoReg9705ZXulAKo5i9CWDMnA==</Value>
+          </ConfigurationSetting>
+        </UserIDs>
+        <UserPasswords>
+          <ConfigurationSetting>
+            <Id>Group_ID_10_DB</Id>
+            <Name>Group_ID_10_DB</Name>
+            <Value xsi:type="xsd:string">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAIIWKqInw2kqvsVyJc/K64QAAAAAeAAAARwByAG8AdQBwAF8ASQBEAF8AMQAwAF8ARABCAAAAEGYAAAABAAAgAAAAI/+oBQM35xBL3ktL1pYPrE15hli7pLvjHA9jj0p7dMcAAAAADoAAAAACAAAgAAAAjU4HpArlwcK+sxXIAJ5hEahDbmCsHxwlEcoCGlZ79Y0gAAAAAOQ1ju1syXOZw2s5Z5nCjfUF+QIZs08WlyYHTweLo61AAAAAHO7uvThWru9tUAIyegQPrlkxk5yl/dgo5Zk5kGinZjo1kzBZBBfGcNFybgzqNA8Op2MIIlbqCibX98j3dAANyw==</Value>
+          </ConfigurationSetting>
+        </UserPasswords>
+        <TargetServer>http://lds.di.unipi.it/olap/msmdpump.dll</TargetServer>
+        <TargetDatabase>Group_ID_10_CUBE</TargetDatabase>
+        <StartObject>
+          <ObjectId></ObjectId>
+          <ObjectType>Current</ObjectType>
+        </StartObject>
+      </Options>
+    </Configuration>
+  </Configurations>
+</AnalysisServicesUserConfiguration>
